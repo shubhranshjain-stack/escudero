@@ -70,7 +70,7 @@ h1{font-size:26px;line-height:1.2;margin:0 0 8px}
 
 <div class="p" id="p5"><div class="n">5</div><div class="c">
 <div class="t">Add the new panel to your Home Screen</div>
-<div class="d" id="d5">In the encrypted panel, tap <b>Share › Add to Home Screen</b> and open it from that icon. To pair it, open Escudero from Spotlight on your Mac and choose <b>Emparejar un iPhone…</b></div>
+<div class="d" id="d5">In the encrypted panel, tap <b>Share › Add to Home Screen</b> and open it from that icon. To pair it, open Escudero from Spotlight on your Mac and choose <b>Pair an iPhone…</b></div>
 <div class="chico">Once it works, delete the old icon. After the iPhone pairs over the encrypted connection, the unencrypted panel is disabled.</div>
 </div></div>
 
@@ -80,7 +80,7 @@ h1{font-size:26px;line-height:1.2;margin:0 0 8px}
 (function(){
 var $=function(i){return document.getElementById(i);};
 var info=null,revisando=false,confia=false,reloj=0,horaAvisada=false,abriendo=false;
-/* Llegó desde el QR de la ventana «Emparejar un iPhone»: cuando el iPhone confíe en el certificado,
+/* Llegó desde el QR de la ventana “Pair an iPhone”: cuando el iPhone confíe en el certificado,
    abre sola Escudero con el código, y ahí se empareja. */
 var QR=(function(){var m=/[#&]c=(\d{6})(?:&|$)/.exec(location.hash||"");return m?m[1]:"";})();
 function destino(){return (info&&/^https:\/\//.test(info.https||"")?info.https:"/")+(QR?"?c="+QR:"");}
@@ -95,7 +95,7 @@ $("abrir").textContent=$("abrir2").textContent="Open Escudero";
 
 $("dire").textContent=location.host+"/cifrado";
 function avisar(texto){var av=$("aviso");av.style.display="block";av.textContent=(av.textContent?av.textContent+" ":"")+texto;}
-function lapso(ms){var m=Math.round(Math.abs(ms)/60000);if(m<120){return m+" minutos";}var h=Math.round(m/60);if(h<48){return h+" horas";}return Math.round(h/24)+" días";}
+function lapso(ms){var m=Math.round(Math.abs(ms)/60000);if(m<120){return m+" minutes";}var h=Math.round(m/60);if(h<48){return h+" hours";}return Math.round(h/24)+" days";}
 /* Con la fecha mal, iOS no acepta el certificado: se compara con la hora del Mac. */
 function revisarHora(j){
 if(horaAvisada||typeof j.ahora!=="number"){return;}
