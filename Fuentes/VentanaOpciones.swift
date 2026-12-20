@@ -23,23 +23,23 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     private let desbIcono = NSImageView()
     private let desbTexto = NSTextField(wrappingLabelWithString: "")
     private let desbAviso = NSTextField(wrappingLabelWithString: "")
-    private let desbGuardar = NSButton(title: "Save password again…", target: nil, action: nil)
+    private let desbSave = NSButton(title: "Save password again…", target: nil, action: nil)
     private let desbActivar = NSButton(title: "Enable…", target: nil, action: nil)
     private let desbAgregar = NSButton(title: "Add an iPhone…", target: nil, action: nil)
     private let desbEsperar = NSButton(title: "Stop waiting", target: nil, action: nil)
-    private let desbApagar = NSButton(title: "Turn off…", target: nil, action: nil)
+    private let desbTurn Off = NSButton(title: "Turn off…", target: nil, action: nil)
     private var ultimo: (iphones: Int, acceso: Bool, cifrado: Cifrado, desbloqueo: Desbloqueo)?
 
-    /// Lo que muestra la sección «Desbloquear el Mac».
+    /// Lo que muestra la sección «Unlock your Mac».
     struct Desbloqueo: Equatable {
         var activo = false          // la contraseña está guardada
         var esperando = false       // el Mac espera que un iPhone cree su llave
         var iphones: [String] = []  // los que tienen llave
         var aviso = ""              // lo que falta (en naranjo)
-        var hayQueGuardar = false   // volver a guardar la contraseña (después de actualizar, o de la pausa)
+        var hayQueSave = false   // volver a guardar la contraseña (después de actualizar, o de la pausa)
     }
 
-    /// Lo que muestra la sección «Conexión cifrada».
+    /// Lo que muestra la sección «Encrypted connection».
     struct Cifrado: Equatable {
         var listo = false       // el servidor cifrado está abierto
         var solo = false        // un iPhone ya se emparejó por ella: el panel sin cifrar está apagado
@@ -57,7 +57,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     var alActivarDesbloqueo: (() -> Void)?      // «Enable…» y «Save password again…»
     var alAgregarIphone: (() -> Void)?
     var alDejarDeEsperar: (() -> Void)?
-    var alApagarDesbloqueo: (() -> Void)?
+    var alTurn OffDesbloqueo: (() -> Void)?
 
     var visible: Bool { ventana.isVisible }
 
@@ -102,7 +102,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         inicioAviso.textColor = .systemOrange
         inicioAviso.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
         inicioAviso.isHidden = true
-        let arranque = columna([titulo("Al encender el Mac"), inicio, inicioAviso], 6)
+        let arranque = columna([titulo("At Mac startup"), inicio, inicioAviso], 6)
 
         cifradoTexto.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48 - 22
         cifradoIcono.setContentHuggingPriority(.required, for: .horizontal)
@@ -113,29 +113,29 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         huella.isSelectable = true
         let filaCifrado = fila([cifradoIcono, cifradoTexto], 6)
         filaCifrado.alignment = .top
-        let conexion = columna([titulo("Conexión cifrada"), filaCifrado, columna([huellaNota, huella], 2)], 6)
+        let conexion = columna([titulo("Encrypted connection"), filaCifrado, columna([huellaNota, huella], 2)], 6)
 
         desbTexto.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48 - 22
         desbIcono.setContentHuggingPriority(.required, for: .horizontal)
         desbAviso.font = .systemFont(ofSize: 11)
         desbAviso.textColor = .systemOrange
         desbAviso.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
-        for (boton, accion) in [(desbGuardar, #selector(tocarActivarDesbloqueo)),
+        for (boton, accion) in [(desbSave, #selector(tocarActivarDesbloqueo)),
                                 (desbActivar, #selector(tocarActivarDesbloqueo)),
                                 (desbAgregar, #selector(tocarAgregarIphone)),
                                 (desbEsperar, #selector(tocarDejarDeEsperar)),
-                                (desbApagar, #selector(tocarApagarDesbloqueo))] {
+                                (desbTurn Off, #selector(tocarTurn OffDesbloqueo))] {
             boton.target = self
             boton.action = accion
         }
         let filaDesb = fila([desbIcono, desbTexto], 6)
         filaDesb.alignment = .top
-        let desbloquear = columna([titulo("Desbloquear el Mac"), filaDesb, desbAviso, desbGuardar,
-                                   fila([desbActivar, desbAgregar, desbEsperar, desbApagar], 8)], 6)
+        let desbloquear = columna([titulo("Unlock your Mac"), filaDesb, desbAviso, desbSave,
+                                   fila([desbActivar, desbAgregar, desbEsperar, desbTurn Off], 8)], 6)
 
         let nota = NSTextField(wrappingLabelWithString:
-            "¿No ves la hojita en la barra de menús? Revisa Configuración del Sistema › Barra de menús › "
-            + "«Permitir en la barra de menús». Esta ventana vuelve cada vez que abres Escudero desde Spotlight.")
+            "Can't see the leaf in the menu bar? Check System Settings › Menu Bar › "
+            + "“Allow in Menu Bar”. This window appears whenever you open Escudero from Spotlight.")
         nota.font = .systemFont(ofSize: 11)
         nota.textColor = .secondaryLabelColor
         nota.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
@@ -231,28 +231,28 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
             if d.esperando {
                 return ("hourglass", .systemBlue,
                         "Ahora, en el iPhone: abre Escudero y toca «Activar el desbloqueo con Face ID» (abajo, en el "
-                        + "panel). También está en los ajustes del panel (toca a Clawd). Espero 5 minutos.")
+                        + "panel). It's also in the panel settings (tap Clawd). Waiting for 5 minutes.")
             }
             if d.iphones.isEmpty {
                 return ("exclamationmark.triangle.fill", .systemOrange,
-                        "Falta crear la llave en el iPhone: toca «Add an iPhone…» y sigue los pasos en el iPhone.")
+                        "You still need to create an access key on your iPhone: tap “Add an iPhone…” and follow the steps on your iPhone.")
             }
             return d.aviso.isEmpty
                 ? ("checkmark.circle.fill", .systemGreen,
-                   "Activo para \(nombres). Con el Mac bloqueado, el panel muestra «Desbloquear el Mac».")
-                : ("exclamationmark.triangle.fill", .systemOrange, "Activo para \(nombres), pero falta algo:")
+                   "Enabled for \(nombres). Con el Mac bloqueado, el panel muestra «Unlock your Mac».")
+                : ("exclamationmark.triangle.fill", .systemOrange, "Enabled for \(nombres), pero something is missing:")
         }()
         desbIcono.image = NSImage(systemSymbolName: simbolo, accessibilityDescription: nil)
         desbIcono.contentTintColor = color
         desbTexto.stringValue = texto
         desbAviso.stringValue = d.aviso
         desbAviso.isHidden = !d.activo || d.aviso.isEmpty
-        desbGuardar.isHidden = !(d.activo && d.hayQueGuardar)
+        desbSave.isHidden = !(d.activo && d.hayQueSave)
         desbActivar.isHidden = d.activo
         desbAgregar.isHidden = !d.activo || d.esperando
         desbAgregar.title = d.iphones.isEmpty ? "Add an iPhone…" : "Add another iPhone…"
         desbEsperar.isHidden = !(d.activo && d.esperando)
-        desbApagar.isHidden = !d.activo
+        desbTurn Off.isHidden = !d.activo
     }
 
     func mostrar() {
@@ -322,6 +322,6 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     @objc private func tocarActivarDesbloqueo() { alActivarDesbloqueo?() }
     @objc private func tocarAgregarIphone() { alAgregarIphone?() }
     @objc private func tocarDejarDeEsperar() { alDejarDeEsperar?() }
-    @objc private func tocarApagarDesbloqueo() { alApagarDesbloqueo?() }
+    @objc private func tocarTurn OffDesbloqueo() { alTurn OffDesbloqueo?() }
     @objc private func tocarClose() { ventana.close() }
 }
