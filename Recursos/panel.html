@@ -534,7 +534,7 @@ h+='</div></div>';if(m.estado!="detenida"&&m.duracion){h+='<div class="msl" id="
 return h+'<div class="mbt"><div class="mt" data-c="anterior">'+svg("prev")+'</div><div class="mt" data-c="reproducir">'+svg(m.estado=="sonando"?"pause":"play")+'</div><div class="mt" data-c="siguiente">'+svg("next")+'</div></div></div>';}
 function rCtx(){var x=$("cx");if(!x||!C.e){return;}var a=C.e.app,l=$("tl"),arriba=l?l.scrollTop:-1,h='<div class="chd"><div class="ai" id="ai"></div><div class="chn"><div class="one ctt">'+esc(a.nombre||"App")+'</div><div class="one cst">'+esc(subtitulo(a))+'</div></div></div><div class="cbd">';
 if(a.permiso=="preguntar"){h+='<div class="cmsg">To show '+esc(QUE[a.id]||"its information")+', Escudero needs permission to view '+esc(a.nombre)+'. Your Mac will ask for permission only once.</div><div class="cbtn" data-c="permitir">Request permission on Mac</div>';}
-else if(a.permiso=="no"){h+='<div class="cmsg">Escudero no tiene permiso para ver '+esc(a.nombre)+'.</div><div class="cvac" style="margin-top:10px">On your Mac: System Settings › Privacy & Security › Automation › Escudero.</div>';}
+else if(a.permiso=="no"){h+='<div class="cmsg">Escudero does not have permission to view '+esc(a.nombre)+'.</div><div class="cvac" style="margin-top:10px">On your Mac: System Settings › Privacy & Security › Automation › Escudero.</div>';}
 else if(a.navegador){h+=htmlPestanas(a.navegador);}
 else if(a.finder){h+=htmlFinder(a.finder);}
 else if(a.musica){h+=htmlMusica(a.musica);}
@@ -614,7 +614,7 @@ pg.className="";pg.innerHTML=h;pintarIconosDock();l=$("dk");if(l&&arriba){l.scro
    se vuelve a dibujar solo si cambió algo, sin perder lo deslizado */
 function rAt(){var e=C.e;if(!e){pg.innerHTML="";return;}var a=e.atajos||{},d=a.lista||[],alto=Math.max(56,Math.floor((pg.clientHeight-16)/3)),firma=JSON.stringify(a)+"|"+alto,l=$("at");if(firma==C.firmaAt&&l){return;}C.firmaAt=firma;var arriba=l?l.scrollTop:0,h="";
 if(!a.leido){h='<div class="dkv" id="at">Loading Mac shortcuts…</div>';}
-else if(!a.carpeta){h='<div class="dkv" id="at"><div>In the Shortcuts app on your Mac, create a folder named “Escudero” and put the shortcuts you want to use here in it.'+(a.total?'<div class="atx">You currently have '+(a.total==1?'1 atajo':a.total+' atajos')+' on your Mac, outside that folder.</div>':'')+'</div></div>';}
+else if(!a.carpeta){h='<div class="dkv" id="at"><div>In the Shortcuts app on your Mac, create a folder named “Escudero” and put the shortcuts you want to use here in it.'+(a.total?'<div class="atx">You currently have '+(a.total==1?'1 shortcut':a.total+' shortcuts')+' on your Mac, outside that folder.</div>':'')+'</div></div>';}
 else if(!d.length){h='<div class="dkv" id="at">The “Escudero” folder in the Shortcuts app is empty. Drag the shortcuts you want to use here into that folder.</div>';}
 else{h='<div class="tl scr" id="at"><div class="dkg" style="grid-auto-rows:'+alto+'px">';for(var i=0;i<d.length;i++){var x=d[i];h+='<div class="dk at'+(x.corriendo?' on':'')+(x.fallo?' bad':'')+'" data-a="'+esc(x.id)+'" data-n="'+esc(x.nombre)+'"><div class="dkw"><div class="dki ati" style="background-color:'+colorAtajo(x.id)+'">'+svg("atajo")+'</div>'+(x.fallo?'<span class="dkb">!</span>':'')+'</div><div class="dkn atn">'+esc(x.nombre)+'</div></div>';}h+='</div></div>';}
 pg.className="";pg.innerHTML=h;l=$("at");if(l&&arriba){l.scrollTop=arriba;}}
