@@ -13,16 +13,16 @@ enum InicioSesion {
         let estado = SMAppService.mainApp.status
         return (estado == .enabled,
                 estado == .requiresApproval
-                    ? "Falta aprobarla en Configuración del Sistema › General › Ítems de inicio." : "")
+                    ? "Approval is required in System Settings › General › Login Items." : "")
     }
 
     static var descripcion: String {
         switch SMAppService.mainApp.status {
-        case .enabled: return "Escudero se abre solo al iniciar sesión en el Mac."
-        case .requiresApproval: return "Falta aprobarla en Configuración del Sistema › General › Ítems de inicio."
+        case .enabled: return "Escudero opens automatically when you log in to your Mac."
+        case .requiresApproval: return "Approval is required in System Settings › General › Login Items."
         // .notFound también es lo que dice macOS de una app que nunca se ha registrado.
-        case .notRegistered, .notFound: return "Escudero no se abre solo al iniciar sesión."
-        @unknown default: return "No sé si Escudero se abre solo al iniciar sesión."
+        case .notRegistered, .notFound: return "Escudero doesn't open automatically when you log in."
+        @unknown default: return "Couldn't determine whether Escudero opens automatically at login."
         }
     }
 
