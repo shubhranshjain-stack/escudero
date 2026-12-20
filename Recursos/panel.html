@@ -565,7 +565,7 @@ function htmlMensaje(x){if(x.de=="pasos"){return '<div class="mr"><div class="m 
 function hm(ms){var d=new Date(ms);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
 function renuevaFrase(ms){var n=Math.round((dia(ms)-dia(Date.now()+C.skew))/86400000);return n<=0?"at "+hm(ms):(n==1?"tomorrow at "+hm(ms):DIAS[new Date(ms).getDay()]+" at "+hm(ms));}
 /* Aviso de que se llegó al límite for your plan (Claude Code lo anota en la conversación) */
-function htmlLimite(l){if(!l||!l.vuelve){return "";}return '<div class="cvu"><div class="one" style="flex:1 1 auto;color:#FAC775">You've reached the limit '+(l.tipo=="semana"?"for the week":(l.tipo=="cinco"?"of 5 hours":"for your plan"))+': resets '+renuevaFrase(l.vuelve)+'</div></div>';}
+function htmlLimite(l){if(!l||!l.vuelve){return "";}return '<div class="cvu"><div class="one" style="flex:1 1 auto;color:#FAC775">You\'ve reached the limit '+(l.tipo=="semana"?"for the week":(l.tipo=="cinco"?"of 5 hours":"for your plan"))+': resets '+renuevaFrase(l.vuelve)+'</div></div>';}
 /* Se vuelve a dibujar solo si cambió algo; si solo cambió lo que hace la sesión, cambia esa línea y nada más */
 function pintarConversacion(){var c=C.e.claude,ss=c.sesiones||[],k=claveMostrada(c),s=sesionPorClave(ss,k),cv=c.conversacion,seg=location.protocol=="https:",ahora=Date.now(),d=$("clv");if(!d){return;}
 if(cv&&cv.sesion!=k){cv=null;}
