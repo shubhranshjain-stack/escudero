@@ -134,8 +134,8 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
                                    fila([desbActivar, desbAgregar, desbEsperar, desbApagar], 8)], 6)
 
         let nota = NSTextField(wrappingLabelWithString:
-            "¿No ves la hojita en la barra de menús? Revisa Configuración del Sistema › Barra de menús › "
-            + "«Permitir en la barra de menús». Esta ventana vuelve cada vez que abres Escudero desde Spotlight.")
+            "Can't see the leaf in the menu bar? Check System Settings › Menu Bar › "
+            + "“Show in Menu Bar”. This window appears whenever you open Escudero from Spotlight.")
         nota.font = .systemFont(ofSize: 11)
         nota.textColor = .secondaryLabelColor
         nota.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
@@ -185,19 +185,19 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
             switch (c.listo, c.solo) {
             case (true, true):
                 return ("lock.fill", .systemGreen,
-                        "Activa: el iPhone usa la conexión cifrada y el panel sin cifrar quedó apagado.")
+                        "Active: your iPhone is using the encrypted connection and the unencrypted panel is disabled.")
             case (true, false):
                 return ("lock.open.fill", .systemOrange,
-                        "Lista en el Mac, pero el iPhone aún no la usa. En el panel del iPhone abre los ajustes "
-                        + "(toca a Clawd o la chispa, arriba a la izquierda) › «Activar la conexión cifrada».")
+                        "Ready on your Mac, but your iPhone isn't using it yet. In the iPhone panel, open Settings "
+                        + "(tap Clawd or the spark at the top left) › “Enable encrypted connection”.")
             case (false, true):
                 return ("exclamationmark.triangle.fill", .systemRed,
-                        "El iPhone usa la conexión cifrada, pero no pude abrirla"
+                        "Your iPhone is using the encrypted connection, but it couldn't be opened"
                         + (c.error.isEmpty ? "" : " (\(c.error))") + ". Sal de Escudero y vuelve a abrirlo.")
             case (false, false):
                 return c.error.isEmpty
                     ? ("hourglass", .secondaryLabelColor, "Preparing certificate…")
-                    : ("exclamationmark.triangle.fill", .systemOrange, "No está disponible: \(c.error).")
+                    : ("exclamationmark.triangle.fill", .systemOrange, "Unavailable: \(c.error).")
             }
         }()
         cifradoIcono.image = NSImage(systemSymbolName: simbolo, accessibilityDescription: nil)
@@ -224,14 +224,14 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         let (simbolo, color, texto): (String, NSColor, String) = {
             if !d.activo {
                 return ("faceid", .secondaryLabelColor,
-                        "Desbloquea el Mac desde el iPhone con Face ID. Escudero guarda tu contraseña en el llavero "
-                        + "de este Mac y la escribe en la pantalla de bloqueo solo después de que el iPhone confirma "
-                        + "tu cara." + (cifrada ? "" : " Necesita la conexión cifrada."))
+                        "Unlock your Mac from your iPhone with Face ID. Escudero stores your password in the keychain "
+                        + "on this Mac and types it on the lock screen only after your iPhone verifies "
+                        + "your face." + (cifrada ? "" : " Requires the encrypted connection."))
             }
             if d.esperando {
                 return ("hourglass", .systemBlue,
-                        "Ahora, en el iPhone: abre Escudero y toca «Activar el desbloqueo con Face ID» (abajo, en el "
-                        + "panel). También está en los ajustes del panel (toca a Clawd). Espero 5 minutos.")
+                        "Now, on your iPhone: open Escudero and tap “Enable Face ID unlock” at the bottom of the "
+                        + "panel. It's also in panel settings (tap Clawd). You have 5 minutes.")
             }
             if d.iphones.isEmpty {
                 return ("exclamationmark.triangle.fill", .systemOrange,
