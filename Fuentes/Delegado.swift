@@ -238,9 +238,9 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         alerta.messageText = otraVez ? "Save password again" : "Unlock your Mac with Face ID"
         alerta.informativeText = "Enter your Mac login password. Escudero stores it in your keychain and "
             + "la escribe en la pantalla de bloqueo solo cuando un iPhone emparejado lo pide con Face ID. "
-            + "La contraseña no sale del Mac."
+            + "Your password never leaves your Mac."
         let campo = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
-        campo.placeholderString = "Contraseña de \(NSUserName())"
+        campo.placeholderString = "Password for \(NSUserName())"
         alerta.accessoryView = campo
         alerta.addButton(withTitle: "Guardar")
         alerta.addButton(withTitle: "Cancel")
@@ -272,7 +272,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let alerta = NSAlert()
         alerta.messageText = "Turn off Face ID unlock?"
         alerta.informativeText = "Escudero will delete your password from the keychain and forget the iPhones' access keys. "
-            + "En el iPhone queda una llave de acceso que ya no sirve: si quieres, se borra en la app Contraseñas."
+            + "Your iPhone will retain an access key that no longer works. You can remove it in the Passwords app."
         alerta.addButton(withTitle: "Apagar")
         alerta.addButton(withTitle: "Cancel")
         NSApp.activate()
@@ -297,9 +297,9 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Registro.anotar("No pude \(activar ? "activar" : "quitar") la apertura al iniciar sesión: \(error)")
             let alerta = NSAlert()
             alerta.messageText = activar ? "Couldn't make Escudero open automatically"
-                                         : "No pude quitar la apertura al iniciar sesión"
+                                         : "Couldn't remove Escudero from login items"
             alerta.informativeText = error + "\n\nTambién se puede cambiar en Configuración del Sistema › "
-                + "General › Ítems de inicio."
+                + "General › Login Items."
             NSApp.activate()
             alerta.runModal()
         } else {
@@ -557,11 +557,11 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         let titulo = NSTextField(labelWithString: "Scan with your iPhone camera")
         titulo.font = .systemFont(ofSize: 16, weight: .semibold)
         let explica = NSTextField(wrappingLabelWithString:
-            "Toca el aviso de la cámara para abrirlo en Safari. Si al iPhone le falta el certificado de "
-            + "Escudero, la página te guía para instalarlo. Después se abre Escudero y, desde su ícono, se empareja solo.")
+            "Tap the camera notification to open it in Safari. If your iPhone doesn't have Escudero's certificate, "
+            + "the page will guide you through installing it. Escudero then opens and pairs automatically from its Home Screen icon.")
         let raya = NSBox()
         raya.boxType = .separator
-        let otro = NSTextField(wrappingLabelWithString: "¿Sin cámara? En Safari entra a \(manual) y escribe este código:")
+        let otro = NSTextField(wrappingLabelWithString: "No camera? Open this address in Safari: \(manual), then enter this code:")
         otro.isSelectable = true
         for l in [explica, otro, nota] {
             l.font = .systemFont(ofSize: 12)
@@ -620,7 +620,7 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         codigo.textColor = .labelColor
         codigo.stringValue = texto.count == 6 ? "\(texto.prefix(3)) \(texto.suffix(3))" : texto
         qr.image = CodigoQR.imagen(enlaceQR(texto), lado: 204)
-        nota.stringValue = "El QR y el código sirven una sola vez. Deja esta ventana abierta hasta que el iPhone "
+        nota.stringValue = "The QR code and pairing code can each be used once. Keep this window open until your iPhone "
             + "quede emparejado: se cierra sola en \(Int(Emparejamiento.vigencia / 60)) minutos."
     }
 
