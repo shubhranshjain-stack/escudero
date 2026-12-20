@@ -237,12 +237,12 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let alerta = NSAlert()
         alerta.messageText = otraVez ? "Save password again" : "Unlock your Mac with Face ID"
         alerta.informativeText = "Enter your Mac login password. Escudero stores it in your keychain and "
-            + "la escribe en la pantalla de bloqueo solo cuando un iPhone emparejado lo pide con Face ID. "
+            + "and types it on the lock screen only when a paired iPhone requests it with Face ID. "
             + "Your password never leaves your Mac."
         let campo = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         campo.placeholderString = "Password for \(NSUserName())"
         alerta.accessoryView = campo
-        alerta.addButton(withTitle: "Guardar")
+        alerta.addButton(withTitle: "Save")
         alerta.addButton(withTitle: "Cancel")
         alerta.window.initialFirstResponder = campo
         NSApp.activate()
@@ -273,7 +273,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         alerta.messageText = "Turn off Face ID unlock?"
         alerta.informativeText = "Escudero will delete your password from the keychain and forget the iPhones' access keys. "
             + "Your iPhone will retain an access key that no longer works. You can remove it in the Passwords app."
-        alerta.addButton(withTitle: "Apagar")
+        alerta.addButton(withTitle: "Turn Off")
         alerta.addButton(withTitle: "Cancel")
         NSApp.activate()
         guard alerta.runModal() == .alertFirstButtonReturn else { return }
@@ -298,7 +298,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let alerta = NSAlert()
             alerta.messageText = activar ? "Couldn't make Escudero open automatically"
                                          : "Couldn't remove Escudero from login items"
-            alerta.informativeText = error + "\n\nTambién se puede cambiar en Configuración del Sistema › "
+            alerta.informativeText = error + "\n\nYou can also change this in System Settings › "
                 + "General › Login Items."
             NSApp.activate()
             alerta.runModal()
