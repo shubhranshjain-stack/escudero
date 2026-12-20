@@ -9,7 +9,7 @@ Escudero turns an old iPhone into a Touch Bar–style panel for a Mac. It has tw
 - **A native macOS app** in Swift (AppKit, Network, Security): about 6,700 lines in `Fuentes/`. [`construir.sh`](construir.sh) builds it with `swiftc`. There is no Xcode project and there are no dependencies.
 - **A web panel**, the single file [`Recursos/panel.html`](Recursos/panel.html), which the app serves on the local network. The iPhone opens it in Safari and adds it to the Home Screen. No app is installed on the iPhone, only a certificate profile.
 
-The code, its comments, the log and the interface are in Spanish: see the [glossary](#glossary).
+The code, comments and diagnostic log remain in Spanish. This personal fork translates the user-facing interface into English; preserve the English UI when editing it. See the [glossary](#glossary) for original internal terminology.
 
 Escudero was first called Botonera. The app bundle (`Botonera.app`), the bundle id (`local.botonera`), the data folder, the log and the signing keychain keep that name on purpose: macOS permissions, the login item, the certificate and the paired iPhones depend on them. Don't rename them.
 
@@ -22,7 +22,7 @@ Building from source needs Apple's Command Line Tools. If the person prefers not
 1. Check the requirements: macOS 14 or later (`sw_vers`) and `swiftc` (`xcode-select -p`). If the Command Line Tools are missing, run `xcode-select --install`: it opens an Apple dialog that the person accepts.
 2. Get the code and build it:
    ```bash
-   git clone https://github.com/MJLemusM/escudero.git
+   git clone --branch english-interface https://github.com/shubhranshjain-stack/escudero.git
    cd escudero
    ./construir.sh certificado   # only once: a self-signed code-signing certificate in a keychain of its own
    ./construir.sh               # builds, signs and installs ~/Applications/Botonera.app
