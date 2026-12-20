@@ -94,7 +94,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
 
         darPermiso.target = self
         darPermiso.action = #selector(tocarDarPermiso)
-        let acceso = columna([titulo("Accesibilidad"), fila([permisoIcono, permiso], 6), darPermiso], 6)
+        let acceso = columna([titulo("Accessibility"), fila([permisoIcono, permiso], 6), darPermiso], 6)
 
         inicio.target = self
         inicio.action = #selector(tocarInicio)
@@ -235,12 +235,12 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
             }
             if d.iphones.isEmpty {
                 return ("exclamationmark.triangle.fill", .systemOrange,
-                        "Falta crear la llave en el iPhone: toca «Agregar un iPhone…» y sigue los pasos en el iPhone.")
+                        "The iPhone access key still needs to be created. Click “Add an iPhone…” and follow the steps on your iPhone.")
             }
             return d.aviso.isEmpty
                 ? ("checkmark.circle.fill", .systemGreen,
-                   "Activo para \(nombres). Con el Mac bloqueado, el panel muestra «Desbloquear el Mac».")
-                : ("exclamationmark.triangle.fill", .systemOrange, "Activo para \(nombres), pero falta algo:")
+                   "Enabled for \(nombres). When your Mac is locked, the panel shows “Unlock Mac”.")
+                : ("exclamationmark.triangle.fill", .systemOrange, "Enabled for \(nombres), but something still needs attention:")
         }()
         desbIcono.image = NSImage(systemSymbolName: simbolo, accessibilityDescription: nil)
         desbIcono.contentTintColor = color
