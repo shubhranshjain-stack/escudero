@@ -273,7 +273,7 @@ a.db{text-decoration:none;color:#f2f2f7}
 <div class="dh"><div class="dt">Settings</div><div class="db" id="cerrar">Close</div></div>
 <div class="dcs"><div class="dc">
 <div class="dr"><span>Buttons per screen</span><div class="db" data-r="3">12</div><div class="db" data-r="2">8</div></div>
-<div class="dr"><span>Claude animation</span><div class="db" data-a="1">Clawd</div><div class="db" data-a="0">Chispa</div></div>
+<div class="dr"><span>Claude animation</span><div class="db" data-a="1">Clawd</div><div class="db" data-a="0">Spark</div></div>
 <div class="dr"><span>Keep iPhone screen on while using your Mac<b id="dinfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" data-p="1">Yes</div><div class="db" data-p="0">No</div></div>
 </div><div class="dc">
 <div class="dr" id="frow"><span>Unlock your Mac with Face ID<b id="finfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" id="factivar">Enable</div></div>
@@ -521,11 +521,11 @@ function aviso(){var a=$("aviso"),e=C.e;if(e&&C.ok&&!e.mac.accesibilidad&&C.t!="
 function htmlBotones(){var e=C.e,b=(e&&e.app.botones)||[],n=C.r*4,h="";for(var i=0;i<n;i++){var x=b[i];h+=x?key(x.icono,x.etiqueta,x.id):'<div class="k vacio"></div>';}return h;}
 function rApp(){pg.className=C.r==2?"big":"";pg.innerHTML='<div class="av"><div class="cx" id="cx"></div>'+grid(C.r,htmlBotones())+'</div>';C.ctxId="";rCtx();}
 function subtitulo(a){if(a.permiso=="preguntar"){return "Permission required";}if(a.permiso=="no"){return "No permission";}if(a.navegador){var n=a.navegador.total;return n==0?"No windows open":(n==1?"1 tab":n+" tabs");}if(a.finder){return a.finder.carpeta||"Desktop";}if(a.musica){var s=a.musica.estado;return s=="sonando"?"Playing":(s=="pausa"?"Paused":"Nothing playing");}return a.juego=="general"?"General buttons":"Buttons for "+a.nombre;}
-function htmlPestanas(n){if(!n.pestanas.length){return '<div class="cvac">No windows open.</div>';}var h='<div class="tl scr" id="tl">';for(var i=0;i<n.pestanas.length;i++){var p=n.pestanas[i];h+='<div class="tr'+(i+1==n.actual?' on':'')+'" data-i="'+(i+1)+'"><div class="one trt">'+esc(p.t)+'</div>'+(p.s?'<div class="one trs">'+esc(p.s)+'</div>':'')+'</div>';}if(n.total>n.pestanas.length){h+='<div class="cvac" style="padding:4px 6px 8px">y '+(n.total-n.pestanas.length)+' más</div>';}return h+'</div>';}
+function htmlPestanas(n){if(!n.pestanas.length){return '<div class="cvac">No windows open.</div>';}var h='<div class="tl scr" id="tl">';for(var i=0;i<n.pestanas.length;i++){var p=n.pestanas[i];h+='<div class="tr'+(i+1==n.actual?' on':'')+'" data-i="'+(i+1)+'"><div class="one trt">'+esc(p.t)+'</div>'+(p.s?'<div class="one trs">'+esc(p.s)+'</div>':'')+'</div>';}if(n.total>n.pestanas.length){h+='<div class="cvac" style="padding:4px 6px 8px">and '+(n.total-n.pestanas.length)+' more</div>';}return h+'</div>';}
 function htmlFinder(f){var h='';
 if(!f.seleccion){h+='<div class="fn" style="color:#a1a1a6;font-weight:400">Nothing selected</div><div class="fk">Select an item to tag it.</div>';}
 else if(f.seleccion==1){h+='<div class="one fn">'+esc(f.nombre)+'</div><div class="one fk">'+esc(f.clase)+(f.tamano!=null?(f.clase?" · ":"")+tamano(f.tamano):"")+'</div>';}
-else{h+='<div class="one fn">'+f.seleccion+' ítems seleccionados</div><div class="one fk">'+esc(f.nombre)+' and '+(f.seleccion-1)+' more</div>';}
+else{h+='<div class="one fn">'+f.seleccion+' items selected</div><div class="one fk">'+esc(f.nombre)+' and '+(f.seleccion-1)+' more</div>';}
 h+='<div class="tgs">';for(var i=0;i<TAGO.length;i++){var n=TAGO[i];h+='<div class="tg'+(n?'':' tg0')+(f.seleccion&&f.etiqueta==n?' sel':'')+(f.seleccion?'':' off')+'" data-n="'+n+'"'+(n?' style="background:'+TAGC[n]+'"':'')+'>'+(n?'':'×')+'</div>';}return h+'</div>';}
 function htmlMusica(m){var h='<div class="mz"><div class="mtop"><div class="mart" id="mart">'+svg("music")+'</div><div class="mtx">';
 if(m.estado=="detenida"){h+='<div class="mtt" style="color:#a1a1a6">Nothing playing</div><div class="mta">Tap Play to start.</div>';}
@@ -533,7 +533,7 @@ else{h+='<div class="mtt">'+esc(m.cancion||"Untitled")+'</div>'+(m.artista?'<div
 h+='</div></div>';if(m.estado!="detenida"&&m.duracion){h+='<div class="msl" id="ms"><div class="msf" id="msf"></div><div class="mtm"><span id="mpos">0:00</span><span>'+mmss(m.duracion)+'</span></div></div>';}
 return h+'<div class="mbt"><div class="mt" data-c="anterior">'+svg("prev")+'</div><div class="mt" data-c="reproducir">'+svg(m.estado=="sonando"?"pause":"play")+'</div><div class="mt" data-c="siguiente">'+svg("next")+'</div></div></div>';}
 function rCtx(){var x=$("cx");if(!x||!C.e){return;}var a=C.e.app,l=$("tl"),arriba=l?l.scrollTop:-1,h='<div class="chd"><div class="ai" id="ai"></div><div class="chn"><div class="one ctt">'+esc(a.nombre||"App")+'</div><div class="one cst">'+esc(subtitulo(a))+'</div></div></div><div class="cbd">';
-if(a.permiso=="preguntar"){h+='<div class="cmsg">Para mostrar aquí '+esc(QUE[a.id]||"su información")+', Escudero necesita permiso para ver '+esc(a.nombre)+'. El Mac lo pregunta una sola vez.</div><div class="cbtn" data-c="permitir">Request permission on Mac</div>';}
+if(a.permiso=="preguntar"){h+='<div class="cmsg">To show '+esc(QUE[a.id]||"its information")+', Escudero needs permission to view '+esc(a.nombre)+'. Your Mac will ask for permission only once.</div><div class="cbtn" data-c="permitir">Request permission on Mac</div>';}
 else if(a.permiso=="no"){h+='<div class="cmsg">Escudero no tiene permiso para ver '+esc(a.nombre)+'.</div><div class="cvac" style="margin-top:10px">On your Mac: System Settings › Privacy & Security › Automation › Escudero.</div>';}
 else if(a.navegador){h+=htmlPestanas(a.navegador);}
 else if(a.finder){h+=htmlFinder(a.finder);}
@@ -553,7 +553,7 @@ function marcas(){var e=C.e;if(!e){return;}var m=pg.querySelector('[data-id="sis
 var so=salActual(e),n=$("saln"),ic=$("sali");if(n&&ic){var tx=so?so.nombre:"—",ti=so?so.tipo:"otra";if(n.textContent!=tx){n.textContent=tx;}if(ic.getAttribute("data-t")!=ti){ic.innerHTML=svg(SALI[ti]||"vol");ic.setAttribute("data-t",ti);}}}
 /* Lista de salidas de sonido (se abre al tocar «Suena por»); se redibuja solo si cambió */
 function rSal(){var s=(C.e&&C.e.sistema.salidas)||[],firma=JSON.stringify(s),l=$("sol");if(firma==C.firmaSal&&l.firstChild){return;}C.firmaSal=firma;var h="";if(!s.length){h='<div class="cvac" style="padding:8px 2px">Your Mac has no available sound outputs.</div>';}
-for(var i=0;i<s.length;i++){var x=s[i];h+='<div class="so'+(x.actual?' on':'')+'" data-o="'+esc(x.id)+'" data-u="'+esc(x.uid)+'" data-n="'+esc(x.nombre)+'">'+svg(SALI[x.tipo]||"vol")+'<div class="one" style="flex:1 1 auto;min-width:0">'+esc(x.nombre)+'</div>'+(x.actual?'<span class="sok">Suena aquí</span>':'')+'</div>';}l.innerHTML=h;}
+for(var i=0;i<s.length;i++){var x=s[i];h+='<div class="so'+(x.actual?' on':'')+'" data-o="'+esc(x.id)+'" data-u="'+esc(x.uid)+'" data-n="'+esc(x.nombre)+'">'+svg(SALI[x.tipo]||"vol")+'<div class="one" style="flex:1 1 auto;min-width:0">'+esc(x.nombre)+'</div>'+(x.actual?'<span class="sok">Playing here</span>':'')+'</div>';}l.innerHTML=h;}
 function abrirSalidas(){C.firmaSal="";rSal();$("salidas").className="open";}
 function filaSesion(s,sel){var x=EST[s.estado]||EST.libre,sub=(s.proyecto&&s.proyecto!=s.nombre?s.proyecto+" · ":"")+(s.actividad||x[0]);return '<div class="sr'+(s.reciente?'':' vj')+(sel&&s.clave==sel?' sel':'')+'" data-s="'+esc(s.id||"")+'" data-k="'+esc(s.clave||"")+'"><span class="srp" style="background:'+x[1]+'"></span><div style="min-width:0;flex:1 1 auto"><div class="one srn">'+esc(s.nombre)+'</div><div class="one srs">'+esc(sub)+'</div></div><span class="srt">'+esc(hace(s.desde))+'</span></div>';}
 function sesionPorClave(ss,k){for(var i=0;i<ss.length;i++){if(k&&ss[i].clave==k){return ss[i];}}return null;}
@@ -583,7 +583,7 @@ h+='</div>'+htmlLimite(c.limite)+'</div>';}
 d.innerHTML=h;var g=$("chgc");if(g){g.appendChild(clawdGrande());}l=$("cvl");if(l){if(misma&&!abajo){l.scrollTop=arriba;}else{l.scrollTop=l.scrollHeight;}}}
 function pintarSesiones(){var c=C.e.claude,ss=c.sesiones||[],k=claveMostrada(c),d=$("cll"),firma=JSON.stringify([ss,c.total,k,C.tick||0]);if(!d||(d.firstChild&&firma==C.firmaLs)){return;}C.firmaLs=firma;var l=$("sesl"),arriba=l?l.scrollTop:0,h;
 if(!ss.length){h='<div class="dkv">No Claude Code sessions are open</div>';}
-else{h='<div class="tl scr" id="sesl">';var grupo=false;for(var i=0;i<ss.length;i++){var s=ss[i];if(!s.reciente&&!grupo){grupo=true;h+='<div class="sgr">Sin usar desde '+esc(desdeCuando(s.desde))+'</div>';}h+=filaSesion(s,k);}if(c.total>ss.length){h+='<div class="sgr">y '+(c.total-ss.length)+' más</div>';}h+='</div>';}
+else{h='<div class="tl scr" id="sesl">';var grupo=false;for(var i=0;i<ss.length;i++){var s=ss[i];if(!s.reciente&&!grupo){grupo=true;h+='<div class="sgr">Unused since '+esc(desdeCuando(s.desde))+'</div>';}h+=filaSesion(s,k);}if(c.total>ss.length){h+='<div class="sgr">and '+(c.total-ss.length)+' more</div>';}h+='</div>';}
 d.innerHTML=h;l=$("sesl");if(l&&arriba){l.scrollTop=arriba;}}
 /* Claude: a la izquierda la conversación de la sesión elegida; a la derecha, las sesiones (tocar una la elige) */
 function rCl(){var e=C.e;if(!e){pg.innerHTML="";return;}if(!$("clv")){pg.className="";pg.innerHTML='<div id="clv" style="position:absolute;left:0;top:0;bottom:0;width:calc(58% - 4px)"></div><div id="cll" style="position:absolute;right:0;top:0;bottom:0;width:calc(42% - 4px)"></div>';C.firmaCv="";C.firmaLs="";}pintarConversacion();pintarSesiones();}
