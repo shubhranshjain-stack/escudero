@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,37 +44,37 @@ h1{font-size:26px;line-height:1.2;margin:0 0 8px}
 
 <div class="p" id="p1"><div class="n">1</div><div class="c">
 <div class="t">Download the certificate</div>
-<div class="d">Safari will ask whether you want to download a configuration profile. Tap <b>Allow</b> y después <b>Close</b>.</div>
+<div class="d">Safari will ask whether you want to download a configuration profile. Tap <b>Allow</b>, then <b>Close</b>.</div>
 <a class="bt apagado" id="bajar" href="/certificado.cer">Download certificate</a>
-<div class="chico">If you don't see that prompt, open this page directly in Safari and enter <b id="dire">su dirección</b> en la barra de Safari.</div>
+<div class="chico">If you don't see that prompt, open this page directly in Safari and enter <b id="dire">your address</b> in Safari's address bar.</div>
 </div></div>
 
 <div class="p" id="p2"><div class="n">2</div><div class="c">
 <div class="t">Install it</div>
-<div class="d">Open the <b>Settings</b> (en algunos iPhone se llama <b>Configuración</b>). Arriba aparece <b>Profile Downloaded</b>: tócalo, toca <b>Install</b>, escribe el código del iPhone y sigue tocando <b>Install</b> hasta que diga <b>Profile Installed</b>. Si no aparece arriba, búscalo en <b>General › VPN & Device Management</b> (o <b>VPN & Device Management</b>; en iOS antiguos, <b>General › Perfil</b>). Hazlo antes de 8 minutos; si no, iOS lo borra y hay que descargarlo otra vez.</div>
+<div class="d">Open <b>Settings</b> (called <b>Settings</b> on some iPhones). At the top, tap <b>Profile Downloaded</b>, then <b>Install</b>. Enter your iPhone passcode and keep tapping <b>Install</b> until you see <b>Profile Installed</b>. If it doesn't appear at the top, look under <b>General › VPN & Device Management</b> (on older iOS versions, <b>General › Profile</b>). Do this within 8 minutes; otherwise, iOS deletes the downloaded profile and you'll need to download it again.</div>
 <div class="chico">The profile is named <b class="nom">Botonera</b>: this is Escudero's former name. If you have an older “Botonera” profile, remove it first; it is no longer valid.</div>
-<div class="chico">Want to verify that it's from your Mac? Antes de instalarlo toca <b>More Details</b> y el certificado: al final, la huella <b>SHA-256</b> tiene que empezar igual que la que muestra la ventana de Escudero en el Mac.</div>
+<div class="chico">Want to verify that it's from your Mac? Before installing, tap <b>More Details</b>, then the certificate. Its <b>SHA-256</b> fingerprint should begin with the same characters shown in the Escudero window on your Mac.</div>
 </div></div>
 
 <div class="p" id="p3"><div class="n">3</div><div class="c">
 <div class="t">Trust it</div>
-<div class="d">Go to <b>General › About</b>, baja hasta el final y entra a la última opción, la de <b>Certificate Trust Settings</b>. Activa <b class="nom">Botonera</b> y toca <b>Continue</b>.</div>
-<div class="chico">Esa lista solo muestra certificados ya instalados: si no aparece, falta terminar el paso 2.</div>
+<div class="d">Go to <b>General › About</b>, scroll to the bottom and open <b>Certificate Trust Settings</b>. Turn on <b class="nom">Botonera</b> and tap <b>Continue</b>.</div>
+<div class="chico">This list only shows installed certificates. If it isn't listed, finish step 2 first.</div>
 </div></div>
 
 <div class="p" id="p4"><div class="n">4</div><div class="c">
 <div class="t">Return to this page</div>
 <div class="d" id="d4">This page automatically detects when your iPhone trusts the certificate, and this button becomes available:</div>
-<a class="bt verde apagado" id="abrir" href="#">Open panel cifrado</a>
+<a class="bt verde apagado" id="abrir" href="#">Open encrypted panel</a>
 </div></div>
 
 <div class="p" id="p5"><div class="n">5</div><div class="c">
 <div class="t">Add the new panel to your Home Screen</div>
-<div class="d" id="d5">In the encrypted panel, tap <b>Compartir › Agregar a inicio</b> and open it from that icon. To pair it, open Escudero from Spotlight on your Mac and choose <b>Emparejar un iPhone…</b></div>
+<div class="d" id="d5">In the encrypted panel, tap <b>Share › Add to Home Screen</b> and open it from that icon. To pair it, open Escudero from Spotlight on your Mac and choose <b>Emparejar un iPhone…</b></div>
 <div class="chico">Once it works, delete the old icon. After the iPhone pairs over the encrypted connection, the unencrypted panel is disabled.</div>
 </div></div>
 
-<div class="pie">Escudero created the certificate on your Mac solely to sign the certificate for <b class="host">your Mac</b>, and immediately deleted its private key. No one can use it to impersonate another site. Para quitarlo: Settings › General › VPN & Device Management (o VPN & Device Management; en iOS antiguos, Perfil) › Botonera › Remove Profile.</div>
+<div class="pie">Escudero created the certificate on your Mac solely to sign the certificate for <b class="host">your Mac</b>, and immediately deleted its private key. No one can use it to impersonate another site. To remove it: Settings › General › VPN & Device Management (on older iOS versions, Profile) › Botonera › Remove Profile.</div>
 </div>
 <script>
 (function(){
@@ -87,9 +87,9 @@ function destino(){return (info&&/^https:\/\//.test(info.https||"")?info.https:"
 if(QR){
 document.title="Escudero · Connect this iPhone";
 $("tit").textContent="Connect this iPhone";
-$("intro").textContent="Se hace una sola vez: el iPhone necesita el certificado de Escudero para hablar cifrado con your Mac. Apenas confíe en él, se abre Escudero.";
-$("d4").textContent="Se da cuenta sola cuando el iPhone ya confía en el certificado y abre Escudero. Si no se abre, toca este botón:";
-$("d5").innerHTML="Escudero will ask you to add it to your Home Screen (<b>Compartir › Agregar a inicio</b>). Ábrelo desde ese ícono: se empareja solo con el Mac. Deja abierta en el Mac la ventana <b>Emparejar un iPhone</b> hasta que diga <b>Listo</b>.";
+$("intro").textContent="You only need to do this once. Your iPhone needs Escudero's certificate to communicate securely with your Mac. Escudero opens as soon as the certificate is trusted.";
+$("d4").textContent="This page detects when your iPhone trusts the certificate and opens Escudero. If it doesn't open, tap this button:";
+$("d5").innerHTML="Escudero will ask you to add it to your Home Screen (<b>Share › Add to Home Screen</b>). Ábrelo desde ese ícono: se empareja solo con el Mac. Deja abierta en el Mac la ventana <b>Emparejar un iPhone</b> hasta que diga <b>Listo</b>.";
 $("abrir").textContent=$("abrir2").textContent="Open Escudero";
 }
 
@@ -102,7 +102,7 @@ if(horaAvisada||typeof j.ahora!=="number"){return;}
 var dif=Date.now()-j.ahora;
 if(Math.abs(dif)<300000){return;}
 horaAvisada=true;
-avisar("La hora de este iPhone va "+lapso(dif)+(dif<0?" atrasada":" adelantada")+" respecto del Mac. Corrígela en Settings › General › Fecha y hora (activa Ajustar automáticamente): con la fecha mal, iOS no acepta el certificado.");
+avisar("This iPhone's clock is "+lapso(dif)+(dif<0?" behind":" ahead")+" relative to your Mac. Correct it in Settings › General › Date & Time (turn on Set Automatically); iOS won't accept the certificate if the date is wrong.");
 }
 function estado(texto,clase){$("estt").textContent=texto;$("est").className=clase||"";}
 function nombres(){
@@ -116,13 +116,13 @@ confia=ok;
 var a=$("abrir");
 if(ok){
 if(reloj){clearInterval(reloj);reloj=0;}
-estado(QR?"Este iPhone ya confía en Escudero. Abriéndolo…":"Este iPhone ya confía en Escudero.","ok");
+estado(QR?"This iPhone trusts Escudero. Opening it…":"This iPhone trusts Escudero.","ok");
 a.className="bt verde";
 $("p1").className=$("p2").className=$("p3").className=$("p4").className="p hecho";
 if(QR&&!abriendo){abriendo=true;setTimeout(function(){location.href=destino();},700);}
 }else{
 if(!reloj){reloj=setInterval(revisar,2500);}
-estado("Este iPhone todavía no confía en el certificado de Escudero.","no");
+estado("This iPhone doesn't trust Escudero's certificate yet.","no");
 a.className="bt verde apagado";
 $("p1").className=$("p2").className=$("p3").className=$("p4").className="p";
 }
@@ -147,20 +147,20 @@ x.send(null);
 }
 function inicio(){
 pedir(function(j){
-if(!j){estado("No pude hablar con el Mac. Revisa que el iPhone esté en la misma Wi-Fi.","mal");setTimeout(inicio,4000);return;}
+if(!j){estado("Couldn't reach your Mac. Make sure your iPhone is on the same Wi-Fi network.","mal");setTimeout(inicio,4000);return;}
 info=j;
 revisarHora(j);
 nombres();
 if(/^https:\/\//.test(j.https||"")){$("abrir").href=$("abrir2").href=destino();}
 if(j.aqui){
 if(QR){location.replace("/?c="+QR);return;}
-estado("Esta página ya usa la conexión cifrada: el iPhone confía en Escudero.","ok");
+estado("This page is already using the encrypted connection: your iPhone trusts Escudero.","ok");
 $("abrir").href=$("abrir2").href="/";$("abrir").textContent="Open panel";$("abrir").className="bt verde";
 $("p1").className=$("p2").className=$("p3").className=$("p4").className="p hecho";
 return;
 }
 if(!j.listo){
-estado("La conexión cifrada aún no está lista en el Mac. Revisa la ventana de Escudero en el Mac.","mal");
+estado("The encrypted connection isn't ready on your Mac yet. Check the Escudero window on your Mac.","mal");
 $("bajar").className="bt apagado";
 setTimeout(inicio,4000);
 return;
@@ -170,10 +170,10 @@ if(!reloj){revisar();reloj=setInterval(revisar,2500);}
 });
 }
 if(/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent)){
-avisar("Esta página se abrió en otro navegador: ábrela en Safari, que es donde se instala el certificado. Copia esta dirección y pégala en la barra de Safari: "+location.href);
+avisar("This page opened in another browser. Open it in Safari, where the certificate can be installed. Copy this address and paste it into Safari's address bar: "+location.href);
 }
 if(window.navigator.standalone===true){
-avisar("Abre esta página en Safari, no desde el ícono de Escudero: en Safari entra a "+location.href);
+avisar("Open this page in Safari, not from the Escudero icon. In Safari, go to "+location.href);
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){revisar();}},false);
 window.addEventListener("pageshow",function(){revisar();},false);
