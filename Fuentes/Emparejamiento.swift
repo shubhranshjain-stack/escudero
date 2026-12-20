@@ -104,8 +104,8 @@ final class Emparejamiento {
             }
             bloqueo.unlock()
             if agotado { avisar(false) }
-            return .error(agotado ? "Demasiados intentos: el Mac muestra un código nuevo. Espera 30 segundos."
-                                  : "Ese código no es. Revisa el que muestra el Mac.")
+            return .error(agotado ? "Too many attempts. Your Mac will show a new code. Wait 30 seconds."
+                                  : "That code is incorrect. Check the code shown on your Mac.")
         }
         let llave = Emparejamiento.alAzar()
         var olvidados = 0
