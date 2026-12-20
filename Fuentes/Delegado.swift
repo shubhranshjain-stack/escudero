@@ -101,8 +101,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Registro.anotar("No pude abrir el servidor: \(error)")
             if opciones.prueba { exit(1) }
             let alerta = NSAlert()
-            alerta.messageText = "Escudero couldn't open port \(opciones.puerto)"
-            alerta.informativeText = "\(error). Close the program using it and reopen Escudero."
+            alerta.messageText = "Escudero no pudo abrir el puerto \(opciones.puerto)"
+            alerta.informativeText = "\(error). Cierra el programa que lo está usando y vuelve a abrir Escudero."
             NSApp.activate()
             alerta.runModal()
             NSApp.terminate(nil)
@@ -173,7 +173,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let v = VentanaOpciones(direccion: direccion)
             v.alCopiar = { [weak self] in self?.copiarDireccion() }
             v.alEmparejar = { [weak self] in self?.mostrarEmparejar() }
-            v.alForget = { [weak self] in
+            v.alOlvidar = { [weak self] in
                 self?.olvidar()
                 self?.refrescarOpciones()
             }
@@ -186,7 +186,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 Registro.anotar("Desbloquear con Face ID: esperando la llave de un iPhone (5 minutos).")
             }
             v.alDejarDeEsperar = { [weak self] in self?.llaves.cerrarAlta() }
-            v.alTurn OffDesbloqueo = { [weak self] in self?.apagarDesbloqueo() }
+            v.alApagarDesbloqueo = { [weak self] in self?.apagarDesbloqueo() }
             opcionesVentana = v
         }
         refrescarOpciones()
@@ -207,10 +207,10 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                                          esperando: llaves.altaAbierta,
                                                                          iphones: llaves.nombres,
                                                                          aviso: desbloqueo.aviso,
-                                                                         hayQueSave: desbloqueo.hayQueSave))
+                                                                         hayQueGuardar: desbloqueo.hayQueGuardar))
     }
 
-    // MARK: Unlock your Mac with Face ID
+    // MARK: Desbloquear el Mac con Face ID
 
     /// Lo que el panel necesita saber: si está activo (o falta algo), si el Mac espera la llave de
     /// un iPhone y qué llaves acepta.
@@ -235,15 +235,15 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func activarDesbloqueo() {
         let otraVez = desbloqueo.activo
         let alerta = NSAlert()
-        alerta.messageText = otraVez ? "Save password again" : "Unlock your Mac with Face ID"
-        alerta.informativeText = "Enter your Mac login password. Escudero stores it in your keychain and "
-            + "types it on the lock screen only when a paired iPhone requests it with Face ID. "
-            + "Your password never leaves your Mac."
+        alerta.messageText = otraVez ? "Vuelve a guardar la contraseña" : "Desbloquear el Mac con Face ID"
+        alerta.informativeText = "Escribe la contraseña de tu sesión en este Mac. Escudero la guarda en tu llavero y "
+            + "la escribe en la pantalla de bloqueo solo cuando un iPhone emparejado lo pide con Face ID. "
+            + "La contraseña no sale del Mac."
         let campo = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
-        campo.placeholderString = "Password for \(NSUserName())"
+        campo.placeholderString = "Contraseña de \(NSUserName())"
         alerta.accessoryView = campo
-        alerta.addButton(withTitle: "Save")
-        alerta.addButton(withTitle: "Cancel")
+        alerta.addButton(withTitle: "Guardar")
+        alerta.addButton(withTitle: "Cancelar")
         alerta.window.initialFirstResponder = campo
         NSApp.activate()
         let respuesta = alerta.runModal()
@@ -252,7 +252,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard respuesta == .alertFirstButtonReturn else { return }
         if let problema = desbloqueo.activar(con: clave) {
             let aviso = NSAlert()
-            aviso.messageText = "Password wasn't saved"
+            aviso.messageText = "La contraseña no quedó guardada"
             aviso.informativeText = problema
             NSApp.activate()
             aviso.runModal()
@@ -270,11 +270,11 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func apagarDesbloqueo() {
         let alerta = NSAlert()
-        alerta.messageText = "Turn off Face ID unlock?"
-        alerta.informativeText = "Escudero will delete your password from the keychain and forget the iPhones' access keys. "
+        alerta.messageText = "¿Apagar el desbloqueo con Face ID?"
+        alerta.informativeText = "Escudero borra tu contraseña del llavero y olvida las llaves de los iPhones. "
             + "En el iPhone queda una llave de acceso que ya no sirve: si quieres, se borra en la app Contraseñas."
-        alerta.addButton(withTitle: "Turn Off")
-        alerta.addButton(withTitle: "Cancel")
+        alerta.addButton(withTitle: "Apagar")
+        alerta.addButton(withTitle: "Cancelar")
         NSApp.activate()
         guard alerta.runModal() == .alertFirstButtonReturn else { return }
         desbloqueo.desactivar()
@@ -296,10 +296,10 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let error = InicioSesion.cambiar(a: activar) {
             Registro.anotar("No pude \(activar ? "activar" : "quitar") la apertura al iniciar sesión: \(error)")
             let alerta = NSAlert()
-            alerta.messageText = activar ? "Couldn't make Escudero open automatically"
-                                         : "Couldn't remove Escudero from login items"
-            alerta.informativeText = error + "\n\nYou can also change this in System Settings › "
-                + "General › Login Items."
+            alerta.messageText = activar ? "No pude hacer que Escudero se abra solo"
+                                         : "No pude quitar la apertura al iniciar sesión"
+            alerta.informativeText = error + "\n\nTambién se puede cambiar en Configuración del Sistema › "
+                + "General › Ítems de inicio."
             NSApp.activate()
             alerta.runModal()
         } else {
@@ -319,8 +319,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    private func abrirCifrado(_ resultado: Result<Cifrado.Done, Cifrado.Falla>, puente: Puente) {
-        let listo: Cifrado.Done
+    private func abrirCifrado(_ resultado: Result<Cifrado.Listo, Cifrado.Falla>, puente: Puente) {
+        let listo: Cifrado.Listo
         switch resultado {
         case .failure(let falla):
             cifrado.marcarError(falla.description)
@@ -339,7 +339,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         servidor.alCambiar = { [weak self] abierto, error in
             guard let self else { return }
             if abierto {
-                self.cifrado.marcarDone(raiz: listo.certificadoRaiz, nombre: listo.nombreRaiz)
+                self.cifrado.marcarListo(raiz: listo.certificadoRaiz, nombre: listo.nombreRaiz)
             } else {
                 self.cifrado.marcarError(error ?? "no se pudo abrir")
             }
@@ -411,28 +411,28 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(it)
         }
         agregar("Escudero", nil)
-        agregar("Copy panel address", #selector(copiarDireccion))
+        agregar("Copiar la dirección del panel", #selector(copiarDireccion))
         menu.addItem(.separator())
-        agregar("Pair an iPhone…", #selector(mostrarEmparejar))
+        agregar("Emparejar un iPhone…", #selector(mostrarEmparejar))
         let n = emparejamiento.cantidad
-        agregar(n == 0 ? "No iPhones paired" : n == 1 ? "1 iPhone paired" : "\(n) iPhones paired", nil)
-        if n > 0 { agregar("Forget los iPhones paired…", #selector(olvidar)) }
+        agregar(n == 0 ? "Ningún iPhone emparejado" : n == 1 ? "1 iPhone emparejado" : "\(n) iPhones emparejados", nil)
+        if n > 0 { agregar("Olvidar los iPhones emparejados…", #selector(olvidar)) }
         menu.addItem(.separator())
         if AXIsProcessTrusted() {
-            agregar("Accessibility: permission granted", nil)
+            agregar("Accesibilidad: permiso activo", nil)
         } else {
-            agregar("Grant Accessibility permission…", #selector(abrirAccesibilidad))
+            agregar("Dar permiso de Accesibilidad…", #selector(abrirAccesibilidad))
         }
-        agregar(desbloqueo.activo ? "Face ID unlock: enabled…" : "Unlock your Mac with Face ID…",
+        agregar(desbloqueo.activo ? "Desbloquear con Face ID: activo…" : "Desbloquear el Mac con Face ID…",
                 #selector(abrirOpcionesDesbloqueo))
         menu.addItem(.separator())
-        let inicio = NSMenuItem(title: "Open at login",
+        let inicio = NSMenuItem(title: "Abrir al iniciar sesión en el Mac",
                                 action: #selector(alternarInicioSesion), keyEquivalent: "")
         inicio.target = self
         inicio.state = InicioSesion.activo ? .on : .off
         menu.addItem(inicio)
         menu.addItem(.separator())
-        agregar("Quit Escudero", #selector(salir), tecla: "q")
+        agregar("Salir de Escudero", #selector(salir), tecla: "q")
     }
 
     @objc private func copiarDireccion() {
@@ -476,7 +476,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         guard let ventana else { return }
         if emparejado {
-            ventana.mostrarDone()
+            ventana.mostrarListo()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 self?.ventana?.cerrar()
                 if !AXIsProcessTrusted() { pedirAccesibilidad() }
@@ -488,14 +488,14 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func olvidar() {
         let alerta = NSAlert()
-        alerta.messageText = "Forget paired iPhones?"
-        alerta.informativeText = "They won't be able to use Escudero until you pair them again."
+        alerta.messageText = "¿Olvidar los iPhones emparejados?"
+        alerta.informativeText = "Dejarán de poder usar Escudero hasta que los vuelvas a emparejar."
             + (emparejamiento.soloCifrado
-               ? " The unencrypted panel will work again until an iPhone pairs over the encrypted connection."
+               ? " El panel sin cifrar vuelve a funcionar hasta que un iPhone se empareje por la conexión cifrada."
                : "")
-            + (llaves.cantidad > 0 ? " Their Face ID access keys will also be forgotten." : "")
-        alerta.addButton(withTitle: "Forget")
-        alerta.addButton(withTitle: "Cancel")
+            + (llaves.cantidad > 0 ? " También olvida sus llaves para desbloquear con Face ID." : "")
+        alerta.addButton(withTitle: "Olvidar")
+        alerta.addButton(withTitle: "Cancelar")
         NSApp.activate()
         if alerta.runModal() == .alertFirstButtonReturn {
             emparejamiento.olvidarTodos()
@@ -534,7 +534,7 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         ventana = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 300),
                            styleMask: [.titled, .closable], backing: .buffered, defer: false)
         super.init()
-        ventana.title = "Pair an iPhone"
+        ventana.title = "Emparejar un iPhone"
         ventana.isReleasedWhenClosed = false
         ventana.delegate = self
         ventana.level = .floating
@@ -554,14 +554,14 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
             qr.widthAnchor.constraint(equalToConstant: 204), qr.heightAnchor.constraint(equalToConstant: 204)])
 
         let ancho: CGFloat = 300
-        let titulo = NSTextField(labelWithString: "Scan with your iPhone camera")
+        let titulo = NSTextField(labelWithString: "Escanéalo con la cámara del iPhone")
         titulo.font = .systemFont(ofSize: 16, weight: .semibold)
         let explica = NSTextField(wrappingLabelWithString:
-            "Tap the camera notification to open it in Safari. If your iPhone doesn't have Escudero's certificate, "
-            + "the page will guide you through installing it. Escudero then opens and pairs automatically from its Home Screen icon.")
+            "Toca el aviso de la cámara para abrirlo en Safari. Si al iPhone le falta el certificado de "
+            + "Escudero, la página te guía para instalarlo. Después se abre Escudero y, desde su ícono, se empareja solo.")
         let raya = NSBox()
         raya.boxType = .separator
-        let otro = NSTextField(wrappingLabelWithString: "No camera? Open in Safari: \(manual) and enter this code:")
+        let otro = NSTextField(wrappingLabelWithString: "¿Sin cámara? En Safari entra a \(manual) y escribe este código:")
         otro.isSelectable = true
         for l in [explica, otro, nota] {
             l.font = .systemFont(ofSize: 12)
@@ -570,7 +570,7 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         explica.textColor = .secondaryLabelColor
         nota.textColor = .secondaryLabelColor
         codigo.font = .monospacedDigitSystemFont(ofSize: 40, weight: .semibold)
-        let nuevo = NSButton(title: "New code", target: self, action: #selector(pedirNuevo))
+        let nuevo = NSButton(title: "Nuevo código", target: self, action: #selector(pedirNuevo))
         let derecha = NSStackView(views: [titulo, explica, raya, otro, codigo, nota, nuevo])
         derecha.orientation = .vertical
         derecha.alignment = .leading
@@ -620,16 +620,16 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         codigo.textColor = .labelColor
         codigo.stringValue = texto.count == 6 ? "\(texto.prefix(3)) \(texto.suffix(3))" : texto
         qr.image = CodigoQR.imagen(enlaceQR(texto), lado: 204)
-        nota.stringValue = "The QR code and pairing code can each be used once. Keep this window open until your iPhone "
-            + "is paired. This window closes automatically in \(Int(Emparejamiento.vigencia / 60)) minutes."
+        nota.stringValue = "El QR y el código sirven una sola vez. Deja esta ventana abierta hasta que el iPhone "
+            + "quede emparejado: se cierra sola en \(Int(Emparejamiento.vigencia / 60)) minutos."
     }
 
-    func mostrarDone() {
+    func mostrarListo() {
         codigo.textColor = .systemGreen
-        codigo.stringValue = "Done"
-        qr.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: "Done")?
+        codigo.stringValue = "Listo"
+        qr.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: "Listo")?
             .withSymbolConfiguration(.init(pointSize: 120, weight: .regular))
-        nota.stringValue = "Your iPhone is paired."
+        nota.stringValue = "El iPhone quedó emparejado."
     }
 
     func cerrar() {
