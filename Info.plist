@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>es</string>
+	<string>en</string>
 	<!-- El nombre que se ve es «Escudero» (es.lproj/InfoPlist.strings). Aquí sigue «Botonera»,
 	     igual que el archivo, para que macOS muestre el nombre traducido. -->
 	<key>CFBundleDisplayName</key>
@@ -31,9 +31,9 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Escudero muestra en tu iPhone las pestañas del navegador, lo que seleccionas en el Finder y la canción que suena en Música.</string>
+	<string>Escudero shows your browser tabs, Finder selection and currently playing music on your iPhone.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Escudero muestra su panel en tu iPhone a través de la Wi-Fi de la casa.</string>
+	<string>Escudero serves its control panel to your iPhone over your local Wi-Fi network.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 MJLemusM · Licencia MIT</string>
 </dict>
