@@ -413,9 +413,9 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         agregar("Escudero", nil)
         agregar("Copy panel address", #selector(copiarDireccion))
         menu.addItem(.separator())
-        agregar("Emparejar un iPhone…", #selector(mostrarEmparejar))
+        agregar("Pair an iPhone…", #selector(mostrarEmparejar))
         let n = emparejamiento.cantidad
-        agregar(n == 0 ? "No iPhones paired" : n == 1 ? "1 iPhone paired" : "\(n) iPhones emparejados", nil)
+        agregar(n == 0 ? "No iPhones paired" : n == 1 ? "1 iPhone paired" : "\(n) iPhones paired", nil)
         if n > 0 { agregar("Forget paired iPhones…", #selector(olvidar)) }
         menu.addItem(.separator())
         if AXIsProcessTrusted() {
@@ -423,7 +423,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             agregar("Grant Accessibility permission…", #selector(abrirAccesibilidad))
         }
-        agregar(desbloqueo.activo ? "Face ID unlock: enabled…" : "Desbloquear el Mac con Face ID…",
+        agregar(desbloqueo.activo ? "Face ID unlock: enabled…" : "Unlock Mac with Face ID…",
                 #selector(abrirOpcionesDesbloqueo))
         menu.addItem(.separator())
         let inicio = NSMenuItem(title: "Open at login",
