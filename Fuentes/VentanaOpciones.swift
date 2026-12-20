@@ -7,27 +7,27 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     private let ventana: NSWindow
     private let pila = NSStackView()
     private let emparejados = NSTextField(labelWithString: "")
-    private let olvidar = NSButton(title: "Olvidar los iPhones emparejados…", target: nil, action: nil)
+    private let olvidar = NSButton(title: "Forget paired iPhones…", target: nil, action: nil)
     private let permisoIcono = NSImageView()
     private let permiso = NSTextField(labelWithString: "")
-    private let darPermiso = NSButton(title: "Dar permiso de Accesibilidad…", target: nil, action: nil)
-    private let copiar = NSButton(title: "Copiar", target: nil, action: nil)
+    private let darPermiso = NSButton(title: "Grant Accessibility permission…", target: nil, action: nil)
+    private let copiar = NSButton(title: "Copy", target: nil, action: nil)
     private let enlace = NSTextField(labelWithString: "")
     private let cifradoIcono = NSImageView()
     private let cifradoTexto = NSTextField(wrappingLabelWithString: "")
-    private let huellaNota = NSTextField(labelWithString: "Huella del certificado (SHA-256), para compararla en el iPhone:")
+    private let huellaNota = NSTextField(labelWithString: "Certificate fingerprint (SHA-256), to compare on your iPhone:")
     private let huella = NSTextField(labelWithString: "")
-    private let inicio = NSButton(checkboxWithTitle: "Abrir Escudero al iniciar sesión en el Mac",
+    private let inicio = NSButton(checkboxWithTitle: "Open Escudero when you log in to your Mac",
                                   target: nil, action: nil)
     private let inicioAviso = NSTextField(wrappingLabelWithString: "")
     private let desbIcono = NSImageView()
     private let desbTexto = NSTextField(wrappingLabelWithString: "")
     private let desbAviso = NSTextField(wrappingLabelWithString: "")
-    private let desbGuardar = NSButton(title: "Volver a guardar la contraseña…", target: nil, action: nil)
-    private let desbActivar = NSButton(title: "Activar…", target: nil, action: nil)
-    private let desbAgregar = NSButton(title: "Agregar un iPhone…", target: nil, action: nil)
-    private let desbEsperar = NSButton(title: "Dejar de esperar", target: nil, action: nil)
-    private let desbApagar = NSButton(title: "Apagar…", target: nil, action: nil)
+    private let desbGuardar = NSButton(title: "Save password again…", target: nil, action: nil)
+    private let desbActivar = NSButton(title: "Enable…", target: nil, action: nil)
+    private let desbAgregar = NSButton(title: "Add an iPhone…", target: nil, action: nil)
+    private let desbEsperar = NSButton(title: "Stop waiting", target: nil, action: nil)
+    private let desbApagar = NSButton(title: "Turn off…", target: nil, action: nil)
     private var ultimo: (iphones: Int, acceso: Bool, cifrado: Cifrado, desbloqueo: Desbloqueo)?
 
     /// Lo que muestra la sección «Desbloquear el Mac».
@@ -48,13 +48,13 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         var direccion = ""      // la dirección del panel que hay que usar en el iPhone
     }
     private var centrada = false
-    var alCopiar: (() -> Void)?
+    var alCopy: (() -> Void)?
     var alEmparejar: (() -> Void)?
     var alOlvidar: (() -> Void)?
     var alDarPermiso: (() -> Void)?
     var alCambiarInicio: ((Bool) -> Void)?
     var alSalir: (() -> Void)?
-    var alActivarDesbloqueo: (() -> Void)?      // «Activar…» y «Volver a guardar la contraseña…»
+    var alActivarDesbloqueo: (() -> Void)?      // «Enable…» y «Save password again…»
     var alAgregarIphone: (() -> Void)?
     var alDejarDeEsperar: (() -> Void)?
     var alApagarDesbloqueo: (() -> Void)?
@@ -77,19 +77,19 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         hoja.heightAnchor.constraint(equalToConstant: 44).isActive = true
         let nombre = NSTextField(labelWithString: "Escudero")
         nombre.font = .boldSystemFont(ofSize: 17)
-        let donde = NSTextField(labelWithString: "El panel del iPhone está en:")
+        let donde = NSTextField(labelWithString: "The iPhone panel is available at:")
         donde.textColor = .secondaryLabelColor
         enlace.stringValue = direccion
         enlace.font = .monospacedSystemFont(ofSize: 13, weight: .medium)
         enlace.isSelectable = true
         copiar.target = self
-        copiar.action = #selector(tocarCopiar)
+        copiar.action = #selector(tocarCopy)
         copiar.controlSize = .small
         let cabecera = fila([hoja, columna([nombre, donde, fila([enlace, copiar], 8)], 3)], 14)
 
         olvidar.target = self
         olvidar.action = #selector(tocarOlvidar)
-        let emparejar = NSButton(title: "Emparejar un iPhone…", target: self, action: #selector(tocarEmparejar))
+        let emparejar = NSButton(title: "Pair an iPhone…", target: self, action: #selector(tocarEmparejar))
         let iphone = columna([titulo("iPhone"), emparejados, fila([emparejar, olvidar], 8)], 6)
 
         darPermiso.target = self
@@ -140,8 +140,8 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         nota.textColor = .secondaryLabelColor
         nota.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
 
-        let salir = NSButton(title: "Salir de Escudero", target: self, action: #selector(tocarSalir))
-        let cerrar = NSButton(title: "Cerrar", target: self, action: #selector(tocarCerrar))
+        let salir = NSButton(title: "Quit Escudero", target: self, action: #selector(tocarSalir))
+        let cerrar = NSButton(title: "Close", target: self, action: #selector(tocarClose))
         cerrar.keyEquivalent = "\r"
         let relleno = NSView()
         relleno.setContentHuggingPriority(NSLayoutConstraint.Priority(1), for: .horizontal)
@@ -196,7 +196,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
                         + (c.error.isEmpty ? "" : " (\(c.error))") + ". Sal de Escudero y vuelve a abrirlo.")
             case (false, false):
                 return c.error.isEmpty
-                    ? ("hourglass", .secondaryLabelColor, "Preparando el certificado…")
+                    ? ("hourglass", .secondaryLabelColor, "Preparing certificate…")
                     : ("exclamationmark.triangle.fill", .systemOrange, "No está disponible: \(c.error).")
             }
         }()
@@ -235,7 +235,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
             }
             if d.iphones.isEmpty {
                 return ("exclamationmark.triangle.fill", .systemOrange,
-                        "Falta crear la llave en el iPhone: toca «Agregar un iPhone…» y sigue los pasos en el iPhone.")
+                        "Falta crear la llave en el iPhone: toca «Add an iPhone…» y sigue los pasos en el iPhone.")
             }
             return d.aviso.isEmpty
                 ? ("checkmark.circle.fill", .systemGreen,
@@ -250,7 +250,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         desbGuardar.isHidden = !(d.activo && d.hayQueGuardar)
         desbActivar.isHidden = d.activo
         desbAgregar.isHidden = !d.activo || d.esperando
-        desbAgregar.title = d.iphones.isEmpty ? "Agregar un iPhone…" : "Agregar otro iPhone…"
+        desbAgregar.title = d.iphones.isEmpty ? "Add an iPhone…" : "Add another iPhone…"
         desbEsperar.isHidden = !(d.activo && d.esperando)
         desbApagar.isHidden = !d.activo
     }
@@ -308,10 +308,10 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         return t
     }
 
-    @objc private func tocarCopiar() {
-        alCopiar?()
-        copiar.title = "Copiada"
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.copiar.title = "Copiar" }
+    @objc private func tocarCopy() {
+        alCopy?()
+        copiar.title = "Copied"
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.copiar.title = "Copy" }
     }
 
     @objc private func tocarEmparejar() { alEmparejar?() }
@@ -323,5 +323,5 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     @objc private func tocarAgregarIphone() { alAgregarIphone?() }
     @objc private func tocarDejarDeEsperar() { alDejarDeEsperar?() }
     @objc private func tocarApagarDesbloqueo() { alApagarDesbloqueo?() }
-    @objc private func tocarCerrar() { ventana.close() }
+    @objc private func tocarClose() { ventana.close() }
 }
