@@ -10,7 +10,7 @@ No App Store, no Xcode project, no dependencies: about 6,700 lines of Swift and 
 
 <sub>Recorded in the iOS Simulator with sample data.</sub>
 
-> The interface is available in English in this fork.
+> This fork contains the English-interface changes on the `english-interface` branch. The upstream release downloads are not English builds.
 
 ## What it does
 
@@ -30,7 +30,7 @@ There's more:
 - **It runs on old iPhones.** It was built for an iPhone 6 with iOS 12 and also works on current models.
 - **It stays on your network.** The Mac only answers devices on your local network, and the connection is encrypted with a certificate your own Mac makes. Nothing goes through the internet.
 
-| Claude | Sistema |
+| Claude | System |
 |---|---|
 | ![The Claude tab: one session needs you, one is working and one is idle, with the latest messages of the first one](docs/claude.png) | ![The Sistema tab: media keys, brightness, keyboard light, lock, volume and sound output](docs/sistema.png) |
 
@@ -43,20 +43,16 @@ There's more:
 
 ## Install
 
-Download the app, or build it from source. You get the same app either way.
+The English interface is currently available as source on this fork. The upstream downloadable release is still the original Spanish version.
 
 ### Download the app
 
-1. Download the Escudero zip file from the [latest release](https://github.com/MJLemusM/escudero/releases/latest). If your browser doesn't unzip it, double-click it.
-2. Drag **Escudero** to your **Applications** folder.
-3. Open it. The first time, macOS won't open it, because Escudero isn't notarized by Apple: that needs a paid developer account. Close the message without moving the app to the Trash. Then go to **System Settings › Privacy & Security**, and under **Security** click **Open Anyway** and enter your password. You only do this once. [Apple's guide](https://support.apple.com/guide/mac-help/mh40616/mac) shows the steps for each version of macOS.
-
-Each release is signed with the same certificate, so macOS keeps Escudero's permissions when you install a newer version over it. The release page lists the SHA-256 checksum of the zip file.
+The upstream release page provides the original Spanish build. To use this English fork, build from source using the instructions below.
 
 ### Build it from source
 
 ```bash
-git clone https://github.com/MJLemusM/escudero.git
+git clone --branch english-interface https://github.com/shubhranshjain-stack/escudero.git
 cd escudero
 ./construir.sh certificado
 ./construir.sh
@@ -69,7 +65,7 @@ cd escudero
 
 If you use an AI coding agent such as Claude Code, Codex, Cursor or Gemini CLI, you can ask it:
 
-> Install Escudero from https://github.com/MJLemusM/escudero, following its AGENTS.md.
+> Install the English-interface fork from https://github.com/shubhranshjain-stack/escudero and check out the `english-interface` branch. Follow its AGENTS.md.
 
 [`AGENTS.md`](AGENTS.md) tells the agent what it can do for you (build and install) and what only you can do: the macOS permissions, pairing your iPhone and your password. It also explains how to change and test the code safely.
 
@@ -104,7 +100,7 @@ No camera? In Safari, open the address shown in the window and type the 6-digit 
 - **Your own buttons:** every button is a keyboard shortcut. They live in [`Recursos/botones.json`](Recursos/botones.json), grouped by each app's bundle id, and each one has an `id`, a label (`etiqueta`), an icon (`icono`) and a shortcut (`atajo`, for example `cmd+shift+z`). The first 8 are the ones shown in 8-button mode. Icon names are the keys of `var I={…}` in [`Recursos/panel.html`](Recursos/panel.html). After editing the file, run `./construir.sh recursos`. Escudero reloads it by itself, without restarting.
   - To find an app's bundle id, run `osascript -e 'id of app "Safari"'`.
   - You can also edit the copy in `~/Library/Application Support/Botonera/botones.json`, but the next `./construir.sh` overwrites it.
-- **Shortcuts:** in the Shortcuts app on the Mac, create a folder named **Escudero** and put shortcuts in it. They appear in the Atajos tab.
+- **Shortcuts:** in the Shortcuts app on the Mac, create a folder named **Escudero** and put shortcuts in it. They appear in the Shortcuts tab.
 - **Claude:** Escudero reads the state of your Claude Code sessions from `~/.claude/sessions` and the end of each session's transcript in `~/.claude/projects`. It reads only on your Mac and sends only to your paired iPhone. It reads the conversation only while you're looking at the Claude tab, and sends it only over the encrypted connection. If a session belongs to the Claude desktop app, «Open on Mac» opens it there. When the session needs you, the button says «Reply on Mac».
 - **Clawd** (optional): `./traer-clawd.sh` downloads the animated Clawd from [clawd-touchbar](https://github.com/b-barri/clawd-touchbar) into Escudero's data folder. Then, in the panel's settings, tap «Reload» and choose «Clawd» as the animation. These animations aren't part of this repository and keep their own license (AGPL‑3.0).
 
@@ -224,7 +220,7 @@ The code is under the [MIT License](LICENSE). The optional Clawd animations keep
 - **Or build it** with the Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
-git clone https://github.com/MJLemusM/escudero.git
+git clone --branch english-interface https://github.com/shubhranshjain-stack/escudero.git
 cd escudero
 ./construir.sh certificado
 ./construir.sh
