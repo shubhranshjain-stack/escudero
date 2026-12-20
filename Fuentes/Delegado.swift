@@ -101,8 +101,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Registro.anotar("No pude abrir el servidor: \(error)")
             if opciones.prueba { exit(1) }
             let alerta = NSAlert()
-            alerta.messageText = "Escudero no pudo abrir el puerto \(opciones.puerto)"
-            alerta.informativeText = "\(error). Cierra el programa que lo está usando y vuelve a abrir Escudero."
+            alerta.messageText = "Escudero couldn't open port \(opciones.puerto)"
+            alerta.informativeText = "\(error). Close the program using it and reopen Escudero."
             NSApp.activate()
             alerta.runModal()
             NSApp.terminate(nil)
@@ -210,7 +210,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                                          hayQueGuardar: desbloqueo.hayQueGuardar))
     }
 
-    // MARK: Desbloquear el Mac con Face ID
+    // MARK: Unlock your Mac with Face ID
 
     /// Lo que el panel necesita saber: si está activo (o falta algo), si el Mac espera la llave de
     /// un iPhone y qué llaves acepta.
@@ -235,12 +235,12 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func activarDesbloqueo() {
         let otraVez = desbloqueo.activo
         let alerta = NSAlert()
-        alerta.messageText = otraVez ? "Vuelve a guardar la contraseña" : "Desbloquear el Mac con Face ID"
-        alerta.informativeText = "Escribe la contraseña de tu sesión en este Mac. Escudero la guarda en tu llavero y "
+        alerta.messageText = otraVez ? "Save password again" : "Unlock your Mac with Face ID"
+        alerta.informativeText = "Enter your Mac login password. Escudero stores it in your keychain and "
             + "la escribe en la pantalla de bloqueo solo cuando un iPhone emparejado lo pide con Face ID. "
             + "La contraseña no sale del Mac."
         let campo = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
-        campo.placeholderString = "Contraseña de \(NSUserName())"
+        campo.placeholderString = "Password for \(NSUserName())"
         alerta.accessoryView = campo
         alerta.addButton(withTitle: "Guardar")
         alerta.addButton(withTitle: "Cancelar")
@@ -252,7 +252,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard respuesta == .alertFirstButtonReturn else { return }
         if let problema = desbloqueo.activar(con: clave) {
             let aviso = NSAlert()
-            aviso.messageText = "La contraseña no quedó guardada"
+            aviso.messageText = "Password wasn't saved"
             aviso.informativeText = problema
             NSApp.activate()
             aviso.runModal()
@@ -270,8 +270,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func apagarDesbloqueo() {
         let alerta = NSAlert()
-        alerta.messageText = "¿Apagar el desbloqueo con Face ID?"
-        alerta.informativeText = "Escudero borra tu contraseña del llavero y olvida las llaves de los iPhones. "
+        alerta.messageText = "Turn off Face ID unlock?"
+        alerta.informativeText = "Escudero will delete your password from the keychain and forget the iPhones' access keys. "
             + "En el iPhone queda una llave de acceso que ya no sirve: si quieres, se borra en la app Contraseñas."
         alerta.addButton(withTitle: "Apagar")
         alerta.addButton(withTitle: "Cancelar")
@@ -296,9 +296,9 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let error = InicioSesion.cambiar(a: activar) {
             Registro.anotar("No pude \(activar ? "activar" : "quitar") la apertura al iniciar sesión: \(error)")
             let alerta = NSAlert()
-            alerta.messageText = activar ? "No pude hacer que Escudero se abra solo"
+            alerta.messageText = activar ? "Couldn't make Escudero open automatically"
                                          : "No pude quitar la apertura al iniciar sesión"
-            alerta.informativeText = error + "\n\nTambién se puede cambiar en Configuración del Sistema › "
+            alerta.informativeText = error + "\n\nYou can also change this in System Settings › "
                 + "General › Ítems de inicio."
             NSApp.activate()
             alerta.runModal()
@@ -413,7 +413,7 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         agregar("Escudero", nil)
         agregar("Copiar la dirección del panel", #selector(copiarDireccion))
         menu.addItem(.separator())
-        agregar("Emparejar un iPhone…", #selector(mostrarEmparejar))
+        agregar("Pair an iPhone…", #selector(mostrarEmparejar))
         let n = emparejamiento.cantidad
         agregar(n == 0 ? "Ningún iPhone emparejado" : n == 1 ? "1 iPhone emparejado" : "\(n) iPhones emparejados", nil)
         if n > 0 { agregar("Olvidar los iPhones emparejados…", #selector(olvidar)) }
@@ -423,10 +423,10 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             agregar("Dar permiso de Accesibilidad…", #selector(abrirAccesibilidad))
         }
-        agregar(desbloqueo.activo ? "Desbloquear con Face ID: activo…" : "Desbloquear el Mac con Face ID…",
+        agregar(desbloqueo.activo ? "Desbloquear con Face ID: activo…" : "Unlock your Mac with Face ID…",
                 #selector(abrirOpcionesDesbloqueo))
         menu.addItem(.separator())
-        let inicio = NSMenuItem(title: "Abrir al iniciar sesión en el Mac",
+        let inicio = NSMenuItem(title: "Open at login",
                                 action: #selector(alternarInicioSesion), keyEquivalent: "")
         inicio.target = self
         inicio.state = InicioSesion.activo ? .on : .off
@@ -488,8 +488,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func olvidar() {
         let alerta = NSAlert()
-        alerta.messageText = "¿Olvidar los iPhones emparejados?"
-        alerta.informativeText = "Dejarán de poder usar Escudero hasta que los vuelvas a emparejar."
+        alerta.messageText = "Forget paired iPhones?"
+        alerta.informativeText = "They won't be able to use Escudero until you pair them again."
             + (emparejamiento.soloCifrado
                ? " El panel sin cifrar vuelve a funcionar hasta que un iPhone se empareje por la conexión cifrada."
                : "")
@@ -534,7 +534,7 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         ventana = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 300),
                            styleMask: [.titled, .closable], backing: .buffered, defer: false)
         super.init()
-        ventana.title = "Emparejar un iPhone"
+        ventana.title = "Pair an iPhone"
         ventana.isReleasedWhenClosed = false
         ventana.delegate = self
         ventana.level = .floating
@@ -554,14 +554,14 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
             qr.widthAnchor.constraint(equalToConstant: 204), qr.heightAnchor.constraint(equalToConstant: 204)])
 
         let ancho: CGFloat = 300
-        let titulo = NSTextField(labelWithString: "Escanéalo con la cámara del iPhone")
+        let titulo = NSTextField(labelWithString: "Scan with your iPhone camera")
         titulo.font = .systemFont(ofSize: 16, weight: .semibold)
         let explica = NSTextField(wrappingLabelWithString:
             "Toca el aviso de la cámara para abrirlo en Safari. Si al iPhone le falta el certificado de "
             + "Escudero, la página te guía para instalarlo. Después se abre Escudero y, desde su ícono, se empareja solo.")
         let raya = NSBox()
         raya.boxType = .separator
-        let otro = NSTextField(wrappingLabelWithString: "¿Sin cámara? En Safari entra a \(manual) y escribe este código:")
+        let otro = NSTextField(wrappingLabelWithString: "No camera? Open in Safari: \(manual) and enter this code:")
         otro.isSelectable = true
         for l in [explica, otro, nota] {
             l.font = .systemFont(ofSize: 12)
@@ -570,7 +570,7 @@ final class VentanaEmparejar: NSObject, NSWindowDelegate {
         explica.textColor = .secondaryLabelColor
         nota.textColor = .secondaryLabelColor
         codigo.font = .monospacedDigitSystemFont(ofSize: 40, weight: .semibold)
-        let nuevo = NSButton(title: "Nuevo código", target: self, action: #selector(pedirNuevo))
+        let nuevo = NSButton(title: "New code", target: self, action: #selector(pedirNuevo))
         let derecha = NSStackView(views: [titulo, explica, raya, otro, codigo, nota, nuevo])
         derecha.orientation = .vertical
         derecha.alignment = .leading
