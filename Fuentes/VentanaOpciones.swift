@@ -7,27 +7,27 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
     private let ventana: NSWindow
     private let pila = NSStackView()
     private let emparejados = NSTextField(labelWithString: "")
-    private let olvidar = NSButton(title: "Olvidar los iPhones emparejados…", target: nil, action: nil)
+    private let olvidar = NSButton(title: "Forget paired iPhones…", target: nil, action: nil)
     private let permisoIcono = NSImageView()
     private let permiso = NSTextField(labelWithString: "")
-    private let darPermiso = NSButton(title: "Dar permiso de Accesibilidad…", target: nil, action: nil)
-    private let copiar = NSButton(title: "Copiar", target: nil, action: nil)
+    private let darPermiso = NSButton(title: "Grant Accessibility permission…", target: nil, action: nil)
+    private let copiar = NSButton(title: "Copy", target: nil, action: nil)
     private let enlace = NSTextField(labelWithString: "")
     private let cifradoIcono = NSImageView()
     private let cifradoTexto = NSTextField(wrappingLabelWithString: "")
-    private let huellaNota = NSTextField(labelWithString: "Huella del certificado (SHA-256), para compararla en el iPhone:")
+    private let huellaNota = NSTextField(labelWithString: "Certificate fingerprint (SHA-256), to compare on your iPhone:")
     private let huella = NSTextField(labelWithString: "")
-    private let inicio = NSButton(checkboxWithTitle: "Abrir Escudero al iniciar sesión en el Mac",
+    private let inicio = NSButton(checkboxWithTitle: "Open Escudero at login",
                                   target: nil, action: nil)
     private let inicioAviso = NSTextField(wrappingLabelWithString: "")
     private let desbIcono = NSImageView()
     private let desbTexto = NSTextField(wrappingLabelWithString: "")
     private let desbAviso = NSTextField(wrappingLabelWithString: "")
-    private let desbGuardar = NSButton(title: "Volver a guardar la contraseña…", target: nil, action: nil)
-    private let desbActivar = NSButton(title: "Activar…", target: nil, action: nil)
-    private let desbAgregar = NSButton(title: "Agregar un iPhone…", target: nil, action: nil)
-    private let desbEsperar = NSButton(title: "Dejar de esperar", target: nil, action: nil)
-    private let desbApagar = NSButton(title: "Apagar…", target: nil, action: nil)
+    private let desbGuardar = NSButton(title: "Save password again…", target: nil, action: nil)
+    private let desbActivar = NSButton(title: "Enable…", target: nil, action: nil)
+    private let desbAgregar = NSButton(title: "Add an iPhone…", target: nil, action: nil)
+    private let desbEsperar = NSButton(title: "Stop waiting", target: nil, action: nil)
+    private let desbApagar = NSButton(title: "Turn off…", target: nil, action: nil)
     private var ultimo: (iphones: Int, acceso: Bool, cifrado: Cifrado, desbloqueo: Desbloqueo)?
 
     /// Lo que muestra la sección «Desbloquear el Mac».
@@ -77,7 +77,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         hoja.heightAnchor.constraint(equalToConstant: 44).isActive = true
         let nombre = NSTextField(labelWithString: "Escudero")
         nombre.font = .boldSystemFont(ofSize: 17)
-        let donde = NSTextField(labelWithString: "El panel del iPhone está en:")
+        let donde = NSTextField(labelWithString: "The iPhone panel is available at:")
         donde.textColor = .secondaryLabelColor
         enlace.stringValue = direccion
         enlace.font = .monospacedSystemFont(ofSize: 13, weight: .medium)
@@ -89,7 +89,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
 
         olvidar.target = self
         olvidar.action = #selector(tocarOlvidar)
-        let emparejar = NSButton(title: "Emparejar un iPhone…", target: self, action: #selector(tocarEmparejar))
+        let emparejar = NSButton(title: "Pair an iPhone…", target: self, action: #selector(tocarEmparejar))
         let iphone = columna([titulo("iPhone"), emparejados, fila([emparejar, olvidar], 8)], 6)
 
         darPermiso.target = self
@@ -102,7 +102,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         inicioAviso.textColor = .systemOrange
         inicioAviso.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
         inicioAviso.isHidden = true
-        let arranque = columna([titulo("Al encender el Mac"), inicio, inicioAviso], 6)
+        let arranque = columna([titulo("At Mac startup"), inicio, inicioAviso], 6)
 
         cifradoTexto.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48 - 22
         cifradoIcono.setContentHuggingPriority(.required, for: .horizontal)
@@ -113,7 +113,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         huella.isSelectable = true
         let filaCifrado = fila([cifradoIcono, cifradoTexto], 6)
         filaCifrado.alignment = .top
-        let conexion = columna([titulo("Conexión cifrada"), filaCifrado, columna([huellaNota, huella], 2)], 6)
+        let conexion = columna([titulo("Encrypted connection"), filaCifrado, columna([huellaNota, huella], 2)], 6)
 
         desbTexto.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48 - 22
         desbIcono.setContentHuggingPriority(.required, for: .horizontal)
@@ -130,7 +130,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         }
         let filaDesb = fila([desbIcono, desbTexto], 6)
         filaDesb.alignment = .top
-        let desbloquear = columna([titulo("Desbloquear el Mac"), filaDesb, desbAviso, desbGuardar,
+        let desbloquear = columna([titulo("Unlock your Mac"), filaDesb, desbAviso, desbGuardar,
                                    fila([desbActivar, desbAgregar, desbEsperar, desbApagar], 8)], 6)
 
         let nota = NSTextField(wrappingLabelWithString:
@@ -140,8 +140,8 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         nota.textColor = .secondaryLabelColor
         nota.preferredMaxLayoutWidth = VentanaOpciones.ancho - 48
 
-        let salir = NSButton(title: "Salir de Escudero", target: self, action: #selector(tocarSalir))
-        let cerrar = NSButton(title: "Cerrar", target: self, action: #selector(tocarCerrar))
+        let salir = NSButton(title: "Quit Escudero", target: self, action: #selector(tocarSalir))
+        let cerrar = NSButton(title: "Close", target: self, action: #selector(tocarCerrar))
         cerrar.keyEquivalent = "\r"
         let relleno = NSView()
         relleno.setContentHuggingPriority(NSLayoutConstraint.Priority(1), for: .horizontal)
@@ -196,7 +196,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
                         + (c.error.isEmpty ? "" : " (\(c.error))") + ". Sal de Escudero y vuelve a abrirlo.")
             case (false, false):
                 return c.error.isEmpty
-                    ? ("hourglass", .secondaryLabelColor, "Preparando el certificado…")
+                    ? ("hourglass", .secondaryLabelColor, "Preparing certificate…")
                     : ("exclamationmark.triangle.fill", .systemOrange, "No está disponible: \(c.error).")
             }
         }()
@@ -206,15 +206,15 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         huella.stringValue = c.huella.split(separator: " ").prefix(16).joined(separator: " ") + " …"
         huella.isHidden = c.huella.isEmpty
         huellaNota.isHidden = c.huella.isEmpty
-        emparejados.stringValue = n == 0 ? "Ningún iPhone emparejado"
-                                         : n == 1 ? "1 iPhone emparejado" : "\(n) iPhones emparejados"
+        emparejados.stringValue = n == 0 ? "No iPhones paired"
+                                         : n == 1 ? "1 iPhone paired" : "\(n) iPhones emparejados"
         olvidar.isHidden = n == 0
         permisoIcono.image = NSImage(systemSymbolName: accesibilidad ? "checkmark.circle.fill"
                                                                      : "exclamationmark.triangle.fill",
                                      accessibilityDescription: nil)
         permisoIcono.contentTintColor = accesibilidad ? .systemGreen : .systemOrange
-        permiso.stringValue = accesibilidad ? "Permiso activo."
-                                            : "Falta el permiso: los atajos y los títulos aún no funcionan."
+        permiso.stringValue = accesibilidad ? "Permission granted."
+                                            : "Permission is missing: shortcuts and window titles aren't available yet."
         darPermiso.isHidden = accesibilidad
         ajustarTamano()
     }
@@ -250,7 +250,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         desbGuardar.isHidden = !(d.activo && d.hayQueGuardar)
         desbActivar.isHidden = d.activo
         desbAgregar.isHidden = !d.activo || d.esperando
-        desbAgregar.title = d.iphones.isEmpty ? "Agregar un iPhone…" : "Agregar otro iPhone…"
+        desbAgregar.title = d.iphones.isEmpty ? "Add an iPhone…" : "Agregar otro iPhone…"
         desbEsperar.isHidden = !(d.activo && d.esperando)
         desbApagar.isHidden = !d.activo
     }
@@ -310,8 +310,8 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
 
     @objc private func tocarCopiar() {
         alCopiar?()
-        copiar.title = "Copiada"
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.copiar.title = "Copiar" }
+        copiar.title = "Copied"
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.copiar.title = "Copy" }
     }
 
     @objc private func tocarEmparejar() { alEmparejar?() }
