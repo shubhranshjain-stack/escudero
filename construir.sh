@@ -128,7 +128,7 @@ copiar_al_paquete() {
   cp Info.plist "$1/Contents/Info.plist"
   cp Recursos/panel.html Recursos/cifrado.html Recursos/botones.json "$1/Contents/Resources/"
   cp -X Recursos/AppIcon.icns Recursos/icono-iphone.png "$1/Contents/Resources/"
-  cp -R -X Recursos/es.lproj "$1/Contents/Resources/"
+  cp -R -X Recursos/en.lproj "$1/Contents/Resources/"
   cp -X LICENSE "$1/Contents/Resources/LICENSE.txt"
 }
 
