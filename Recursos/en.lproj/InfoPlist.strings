@@ -1,0 +1,5 @@
+/* English privacy descriptions and app display name. */
+CFBundleDisplayName = "Escudero";
+CFBundleName = "Escudero";
+NSAppleEventsUsageDescription = "Escudero shows your browser tabs, Finder selection and currently playing music on your iPhone.";
+NSLocalNetworkUsageDescription = "Escudero serves its control panel to your iPhone over your local Wi-Fi network.";
