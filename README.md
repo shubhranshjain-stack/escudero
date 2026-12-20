@@ -10,7 +10,7 @@ No App Store, no Xcode project, no dependencies: about 6,700 lines of Swift and 
 
 <sub>Recorded in the iOS Simulator with sample data.</sub>
 
-> The interface is in Spanish. · **[Resumen en español ↓](#resumen-en-español)**
+> The interface is available in English in this fork.
 
 ## What it does
 
@@ -18,14 +18,14 @@ No App Store, no Xcode project, no dependencies: about 6,700 lines of Swift and 
 |---|---|
 | **App** | Buttons for the app in front of you, plus a general set for every other app. 18 apps are included: Safari, Chrome, Brave, Finder, Music, Mail, Notes, Reminders, Preview, Logic Pro, GarageBand, VS Code, Word, PowerPoint, Teams, Zoom, WhatsApp and Claude. Some also show live info: the browser's tabs, the Finder selection, or the song playing in Music. |
 | **Dock** | The apps you have open, in the order of your Dock and with their red badges. Tap one to bring it to the front. |
-| **Atajos** (Shortcuts) | The shortcuts you put in a folder named «Escudero» in the Shortcuts app. |
-| **Sistema** (System) | Play/pause, mute, volume, brightness, keyboard light, screenshot, lock, and which speakers the Mac plays through. |
+| **Shortcuts** | The shortcuts you put in a folder named «Escudero» in the Shortcuts app. |
+| **System** | Play/pause, mute, volume, brightness, keyboard light, screenshot, lock, and which speakers the Mac plays through. |
 | **Mac** | Battery, processor, memory, network, disk and temperature at a glance, plus buttons to arrange the front window (halves, quarters, fill, center, other display, full screen, undo). |
 | **Claude** | Your Claude Code sessions: which one is working, which one needs you, what it is doing right now and its latest messages. One tap opens a session in the Claude app. |
 
 There's more:
 
-- **Face ID unlock** (optional). When the Mac is locked, the panel shows «Desbloquear el Mac». Your face on the iPhone unlocks it.
+- **Face ID unlock** (optional). When the Mac is locked, the panel shows «Unlock your Mac». Your face on the iPhone unlocks it.
 - **Your iPhone's screen stays on** while you use the Mac, and goes to sleep when you step away.
 - **It runs on old iPhones.** It was built for an iPhone 6 with iOS 12 and also works on current models.
 - **It stays on your network.** The Mac only answers devices on your local network, and the connection is encrypted with a certificate your own Mac makes. Nothing goes through the internet.
@@ -79,14 +79,14 @@ Open **Escudero** from Spotlight or your Applications folder. It lives in the me
 
 ### Permissions on the Mac
 
-1. **Accessibility.** Escudero needs it to press shortcuts, read the Dock badges, arrange windows and, if you use Face ID unlock, type your password on the lock screen. Click «Dar permiso de Accesibilidad…» in Escudero's window, then turn Escudero on in System Settings › Privacy & Security › Accessibility.
+1. **Accessibility.** Escudero needs it to press shortcuts, read the Dock badges, arrange windows and, if you use Face ID unlock, type your password on the lock screen. Click «Grant Accessibility permission…» in Escudero's window, then turn Escudero on in System Settings › Privacy & Security › Accessibility.
 2. **Automation.** The first time Escudero reads Safari's or Chrome's tabs, the Finder selection or the song in Music, macOS asks you to allow it for that app.
 3. **Firewall.** If the macOS firewall is on, allow Escudero to accept incoming connections.
-4. **Open at login** (optional). Tick «Abrir Escudero al iniciar sesión en el Mac» in its window.
+4. **Open at login** (optional). Tick «Open Escudero at Mac login» in its window.
 
 ### Pair your iPhone
 
-1. In Escudero's menu choose **Emparejar un iPhone…** ("Pair an iPhone"). A window shows a QR code and a 6-digit code.
+1. In Escudero's menu choose **Pair an iPhone…** ("Pair an iPhone"). A window shows a QR code and a 6-digit code.
 2. Scan the QR code with the iPhone's Camera and open the link in **Safari**.
 3. The page walks you through installing Escudero's certificate. You do this only once:
    - Download it: tap **Allow**, then **Close**.
@@ -94,7 +94,7 @@ Open **Escudero** from Spotlight or your Applications folder. It lives in the me
    - Go to **Settings › General › About › Certificate Trust Settings** and turn on «Botonera».
 4. Go back to Safari. The page notices that the iPhone trusts the certificate and opens the panel. Tap **Share › Add to Home Screen**, then open Escudero from its new icon. It pairs by itself.
 
-No camera? In Safari, open the address shown in the window and type the 6-digit code. Codes last 15 minutes. «Nuevo código» makes a new one.
+No camera? In Safari, open the address shown in the window and type the 6-digit code. Codes last 15 minutes. «New code» makes a new one.
 
 **Why a certificate?** It lets the panel use HTTPS, so your iPhone's key and the Face ID unlock request travel encrypted over the Wi‑Fi. Escudero creates a root certificate on your Mac and uses it once to sign your Mac's own certificate. Then it deletes the root's private key, so nobody can use that root to impersonate any other site. To remove it, go to Settings › General › VPN & Device Management.
 
@@ -105,25 +105,25 @@ No camera? In Safari, open the address shown in the window and type the 6-digit 
   - To find an app's bundle id, run `osascript -e 'id of app "Safari"'`.
   - You can also edit the copy in `~/Library/Application Support/Botonera/botones.json`, but the next `./construir.sh` overwrites it.
 - **Shortcuts:** in the Shortcuts app on the Mac, create a folder named **Escudero** and put shortcuts in it. They appear in the Atajos tab.
-- **Claude:** Escudero reads the state of your Claude Code sessions from `~/.claude/sessions` and the end of each session's transcript in `~/.claude/projects`. It reads only on your Mac and sends only to your paired iPhone. It reads the conversation only while you're looking at the Claude tab, and sends it only over the encrypted connection. If a session belongs to the Claude desktop app, «Abrir en el Mac» opens it there. When the session needs you, the button says «Responder en el Mac».
-- **Clawd** (optional): `./traer-clawd.sh` downloads the animated Clawd from [clawd-touchbar](https://github.com/b-barri/clawd-touchbar) into Escudero's data folder. Then, in the panel's settings, tap «Recargar» and choose «Clawd» as the animation. These animations aren't part of this repository and keep their own license (AGPL‑3.0).
+- **Claude:** Escudero reads the state of your Claude Code sessions from `~/.claude/sessions` and the end of each session's transcript in `~/.claude/projects`. It reads only on your Mac and sends only to your paired iPhone. It reads the conversation only while you're looking at the Claude tab, and sends it only over the encrypted connection. If a session belongs to the Claude desktop app, «Open on Mac» opens it there. When the session needs you, the button says «Reply on Mac».
+- **Clawd** (optional): `./traer-clawd.sh` downloads the animated Clawd from [clawd-touchbar](https://github.com/b-barri/clawd-touchbar) into Escudero's data folder. Then, in the panel's settings, tap «Reload» and choose «Clawd» as the animation. These animations aren't part of this repository and keep their own license (AGPL‑3.0).
 
 ## Face ID unlock (optional)
 
-**How it works.** Escudero keeps your Mac login password in your login keychain, as the item «Escudero: desbloquear el Mac». When the Mac is locked, the panel shows «Desbloquear el Mac». The iPhone asks for Face ID, using a passkey (WebAuthn) made for your Mac. Only after Face ID passes does Escudero type the password on the lock screen. The password never leaves the Mac.
+**How it works.** Escudero keeps your Mac login password in your login keychain, as the item «Escudero: desbloquear el Mac». When the Mac is locked, the panel shows «Unlock your Mac». The iPhone asks for Face ID, using a passkey (WebAuthn) made for your Mac. Only after Face ID passes does Escudero type the password on the lock screen. The password never leaves the Mac.
 
 **Turn it on**
 
 1. Make sure the iPhone already uses the encrypted connection and that Escudero has Accessibility permission.
-2. In Escudero's window, in «Desbloquear el Mac», click **Activar…** and type your password. The Mac checks it before saving it.
-3. Within 5 minutes, on the iPhone, tap «Activar el desbloqueo con Face ID».
+2. In Escudero's window, in «Unlock your Mac», click **Activar…** and type your password. The Mac checks it before saving it.
+3. Within 5 minutes, on the iPhone, tap «Enable Face ID unlock».
 4. To try it, lock the Mac with Control‑Command‑Q.
 
 **Good to know**
 
 - After 3 failed attempts it pauses until you save the password again.
 - Save it again whenever you rebuild Escudero or change your password.
-- **Apagar…** turns it off and deletes the password from the keychain.
+- **Turn off…** turns it off and deletes the password from the keychain.
 - It is a convenience. It is as safe as your iPhone, its Face ID and your Wi‑Fi. If that isn't enough for you, leave it off.
 
 ## Command-line options
@@ -167,7 +167,7 @@ Escudero was first called Botonera. The file names, the bundle id (`local.botone
 
 ### Uninstall
 
-1. If you used Face ID unlock, click **Apagar…** in Escudero's window. Untick «Abrir Escudero al iniciar sesión en el Mac», then quit Escudero.
+1. If you used Face ID unlock, click **Turn off…** in Escudero's window. Untick «Open Escudero at Mac login», then quit Escudero.
 2. Delete the app (Escudero, in your Applications folder or in `~/Applications`), `~/Library/Application Support/Botonera` and `~/Library/Logs/Botonera.log`.
 3. If you built it from source, delete the signing keychain:
    ```bash
@@ -189,7 +189,7 @@ Escudero was first called Botonera. The file names, the bundle id (`local.botone
 
 ## Limitations
 
-- The interface is in Spanish only.
+- The upstream interface is Spanish; this fork translates the user-facing interface into English.
 - It has been tested on macOS 27 on Apple silicon, with an iPhone 6 (iOS 12), an iPhone 13 Pro, and the iOS Simulator. iPad and Intel Macs haven't been tested: the Intel version has only run through Rosetta.
 
 ## Credits
@@ -206,22 +206,22 @@ The code is under the [MIT License](LICENSE). The optional Clawd animations keep
 
 ---
 
-## Resumen en español
+## English overview
 
 **Escudero** convierte un iPhone viejo en un panel táctil para el Mac, al estilo de la Touch Bar. Es una app nativa de macOS. Sirve el panel por la Wi‑Fi de la casa, y el panel se agrega a la pantalla de inicio del iPhone.
 
-- **App:** botones según la app que tienes al frente (18 apps y un juego general), con las pestañas del navegador, lo seleccionado en el Finder o la canción que suena.
-- **Dock:** las apps abiertas, en el orden del Dock y con sus globos rojos. Al tocar una, se trae al frente.
-- **Atajos:** los atajos de la carpeta «Escudero» de la app Atajos.
-- **Sistema:** música, volumen, brillo, luz del teclado, captura, bloquear y salida de sonido.
-- **Mac:** batería, procesador, memoria, red, disco y temperatura, y botones para acomodar ventanas.
-- **Claude:** tus sesiones de Claude Code: cuál trabaja, cuál te necesita y qué está haciendo. Con un toque abres una en la app de Claude.
-- **Desbloqueo con Face ID** (opcional), y la pantalla del iPhone se queda encendida mientras usas el Mac.
+- **App:** buttons for the app in front (18 supported apps plus a general layout), with browser tabs, Finder selection or the currently playing song.
+- **Dock:** open apps in Dock order, including red badges. Tap one to bring it forward.
+- **Shortcuts:** shortcuts in the “Escudero” folder in the Mac Shortcuts app.
+- **System:** media controls, volume, brightness, keyboard backlight, screenshot, lock and sound output.
+- **Mac:** battery, processor, memory, network, storage and temperature, plus window arrangement controls.
+- **Claude:** your Claude Code sessions, their status and current activity. Open a session in the Claude app with one tap.
+- **Face ID unlock** (optional), and the iPhone screen stays on while you use your Mac.
 
-**Instalación:** necesitas macOS 14 o posterior (Apple silicon o Intel) y un iPhone con iOS 12 o posterior en la misma Wi‑Fi.
+**Requirements:** macOS 14 or later (Apple silicon or Intel) and an iPhone running iOS 12 or later on the same Wi-Fi network.
 
-- **Descárgala** desde la [última versión](https://github.com/MJLemusM/escudero/releases/latest) y arrastra Escudero a Aplicaciones. La primera vez macOS no la abre, porque Apple no la ha notarizado (eso exige la cuenta pagada de desarrollador). Cierra el aviso sin mandarla a la Papelera y, en Configuración del Sistema › Privacidad y seguridad › Seguridad, elige «Abrir de todos modos». Se hace una sola vez ([guía de Apple](https://support.apple.com/guide/mac-help/mh40616/mac)).
-- **O compílala** con las herramientas de línea de comandos de Xcode (`xcode-select --install`):
+- **Download it** from the [latest release](https://github.com/MJLemusM/escudero/releases/latest) and drag Escudero into Applications. The first time, macOS may block it because it is not notarized by Apple. Close the warning without moving the app to Trash, then go to System Settings › Privacy & Security › Security and choose “Open Anyway”. You only need to do this once ([Apple's guide](https://support.apple.com/guide/mac-help/mh40616/mac)).
+- **Or build it** with the Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
 git clone https://github.com/MJLemusM/escudero.git
@@ -232,14 +232,14 @@ cd escudero
 
 Después:
 
-1. Abre **Escudero** desde Spotlight.
-2. Dale permiso de **Accesibilidad**.
-3. Elige **Emparejar un iPhone…** y escanea el QR con la cámara del iPhone.
-4. La página te guía para instalar el certificado.
-5. Agrega el panel a la pantalla de inicio y ábrelo desde ese ícono: se empareja solo.
+1. Open **Escudero** from Spotlight.
+2. Grant **Accessibility** permission.
+3. Elige **Pair an iPhone…** y escanea el QR con la cámara del iPhone.
+4. Follow the page's instructions to install the certificate.
+5. Add the panel to your Home Screen and open it from the new icon. It pairs automatically.
 
-**Con una IA:** si usas un agente de programación como Claude Code, Codex o Cursor, pídele «Instala Escudero desde https://github.com/MJLemusM/escudero siguiendo su AGENTS.md». La IA lo compila e instala; los permisos del Mac, el emparejamiento del iPhone y tu contraseña quedan en tus manos.
+**Using an AI agent:** if you use a coding agent such as Claude Code, Codex or Cursor, ask it to install Escudero from this repository and follow `AGENTS.md`. The agent can build and install it; Mac permissions, iPhone pairing and your password remain under your control.
 
-Los detalles están más arriba, en [Install](#install), [Pair your iPhone](#pair-your-iphone) y [Face ID unlock](#face-id-unlock-optional).
+For details, see [Install](#install), [Pair your iPhone](#pair-your-iphone) and [Face ID unlock](#face-id-unlock-optional).
 
-Licencia MIT. Las animaciones de Clawd son opcionales, no vienen en el repositorio y tienen su propia licencia (AGPL‑3.0).
+MIT License. Clawd animations are optional, are not included in this repository and have their own license (AGPL-3.0).
