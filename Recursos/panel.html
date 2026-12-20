@@ -144,7 +144,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .dkb{position:absolute;top:-7px;right:-12px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#FF3B30;color:#fff;font-size:13px;font-weight:600;line-height:22px;text-align:center;box-sizing:border-box;white-space:nowrap;box-shadow:0 0 0 2px #1c1c1e}
 .dk.on .dkb{box-shadow:0 0 0 2px #0F6E56}
 .dk.dn .dkb{box-shadow:0 0 0 2px #48484a}
-/* Shortcuts: la carpeta «Escudero» de la app Shortcuts del Mac; el que corre va en verde y late */
+/* Atajos: la carpeta «Escudero» de la app Atajos del Mac; el que corre va en verde y late */
 .ati{color:#fff}
 .ati svg{width:30px;height:30px}
 .atn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;word-wrap:break-word;padding:0 2px;box-sizing:border-box}
@@ -154,12 +154,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .dk.bad{box-shadow:inset 0 0 0 2px #B3261E}
 .dkv .atx{font-size:14px;color:#8e8e93;margin-top:8px}
 @media (max-height:340px){.dki{width:40px;height:40px;border-radius:10px}.dki svg{width:28px;height:28px}.ati svg{width:24px;height:24px}.dkn{font-size:11px;margin-top:4px}.dkb{top:-6px;right:-10px;min-width:18px;height:18px;line-height:18px;border-radius:9px;font-size:11px;padding:0 5px}}
-/* System: por dónde suena el Mac; al tocarla se elige otra salida */
+/* Sistema: por dónde suena el Mac; al tocarla se elige otra salida */
 .ksal{grid-column:4 / span 2;flex-direction:row;justify-content:flex-start;padding:0 14px;text-align:left}
 #sali{display:flex;flex:0 0 auto}
 .ksal svg{margin:0 10px 0 0}
 .salt{min-width:0;flex:1 1 auto}
-/* Settings y salidas: centrados si caben; si no, se deslizan (nunca remaining cortados arriba) */
+/* Ajustes y salidas: centrados si caben; si no, se deslizan (nunca quedan cortados arriba) */
 #salidas,#ajustes{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);display:none;z-index:10;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:0 14px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
 #salidas.open,#ajustes.open{display:flex}
 .dp{width:760px;max-width:100%;margin:auto;box-sizing:border-box;padding:12px 0;padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))}
@@ -204,7 +204,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #fid.es{opacity:.55}
 #fid.gr{background:#3a3a3c}
 #fid svg{width:30px;height:30px;margin-right:12px;flex:0 0 auto}
-/* Settings: título y «Close» siempre arriba; en horizontal, dos columnas para que todo quepa sin deslizar */
+/* Ajustes: título y «Cerrar» siempre arriba; en horizontal, dos columnas para que todo quepa sin deslizar */
 .dh{display:flex;align-items:center;margin-bottom:12px}
 .dt{flex:1 1 auto;font-size:20px;font-weight:600}
 .dh .db{background:#3a3a3c;padding:0 22px;margin:0}
@@ -217,7 +217,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .db{height:44px;padding:0 16px;border-radius:11px;background:#2c2c2e;color:#f2f2f7;font-size:15px;display:flex;align-items:center;margin:0 6px 6px 0;cursor:pointer}
 .db.on{background:#0F6E56}
 a.db{text-decoration:none;color:#f2f2f7}
-/* Pantallas de preparación (aviso de cifrado, emparejar): sirven también en vertical, por eso van sobre «Turn your iPhone sideways» */
+/* Pantallas de preparación (aviso de cifrado, emparejar): sirven también en vertical, por eso van sobre «Pon el iPhone horizontal» */
 #cif{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;display:none;z-index:22;padding:24px 36px;padding:max(24px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(36px,env(safe-area-inset-left));box-sizing:border-box;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #cif>:first-child{margin-top:auto}
 #cif>:last-child{margin-bottom:auto}
@@ -260,9 +260,9 @@ a.db{text-decoration:none;color:#f2f2f7}
 <div class="band">
 <div id="who">
 <div class="chw"><div class="ch"></div><img class="clw" id="clwb" alt=""></div>
-<div style="min-width:0;margin-left:6px"><div id="st" class="one" style="font-size:16px;font-weight:600;color:#888780">Connecting…</div><div id="sd" class="one" style="font-size:13px;color:#a1a1a6">to your Mac</div></div>
+<div style="min-width:0;margin-left:6px"><div id="st" class="one" style="font-size:16px;font-weight:600;color:#888780">Conectando…</div><div id="sd" class="one" style="font-size:13px;color:#a1a1a6">con el Mac</div></div>
 </div>
-<div id="tabs"><div class="tb on" data-t="app"><span id="tapp" class="one" style="display:block;max-width:96px">App</span></div><div class="tb" data-t="dock">Dock</div><div class="tb" data-t="at">Shortcuts</div><div class="tb" data-t="sys">System</div><div class="tb" data-t="mac">Mac</div><div class="tb" data-t="cl">Claude<span id="dot" style="position:absolute;top:6px;right:5px;width:8px;height:8px;border-radius:4px;background:#EF9F27;display:none"></span></div></div>
+<div id="tabs"><div class="tb on" data-t="app"><span id="tapp" class="one" style="display:block;max-width:96px">App</span></div><div class="tb" data-t="dock">Dock</div><div class="tb" data-t="at">Atajos</div><div class="tb" data-t="sys">Sistema</div><div class="tb" data-t="mac">Mac</div><div class="tb" data-t="cl">Claude<span id="dot" style="position:absolute;top:6px;right:5px;width:8px;height:8px;border-radius:4px;background:#EF9F27;display:none"></span></div></div>
 <div style="flex:0 0 auto;text-align:right;line-height:1.25"><div id="clk" style="font-size:17px;font-weight:600">--:--</div><div id="ses" style="font-size:13px;color:#a1a1a6"></div></div>
 </div>
 <div id="aviso"></div>
@@ -270,50 +270,50 @@ a.db{text-decoration:none;color:#f2f2f7}
 </div>
 <div id="toast"></div>
 <div id="ajustes"><div class="dp">
-<div class="dh"><div class="dt">Settings</div><div class="db" id="cerrar">Close</div></div>
+<div class="dh"><div class="dt">Ajustes</div><div class="db" id="cerrar">Cerrar</div></div>
 <div class="dcs"><div class="dc">
-<div class="dr"><span>Buttons per screen</span><div class="db" data-r="3">12</div><div class="db" data-r="2">8</div></div>
-<div class="dr"><span>Claude animation</span><div class="db" data-a="1">Clawd</div><div class="db" data-a="0">Chispa</div></div>
-<div class="dr"><span>Keep iPhone screen on while using your Mac<b id="dinfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" data-p="1">Sí</div><div class="db" data-p="0">No</div></div>
+<div class="dr"><span>Botones por pantalla</span><div class="db" data-r="3">12</div><div class="db" data-r="2">8</div></div>
+<div class="dr"><span>Animación de Claude</span><div class="db" data-a="1">Clawd</div><div class="db" data-a="0">Chispa</div></div>
+<div class="dr"><span>Pantalla del iPhone encendida mientras usas el Mac<b id="dinfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" data-p="1">Sí</div><div class="db" data-p="0">No</div></div>
 </div><div class="dc">
-<div class="dr" id="frow"><span>Unlock your Mac with Face ID<b id="finfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" id="factivar">Activar</div></div>
-<div class="dr" style="margin-bottom:0"><span id="ainfo">Connected to Mac</span><div class="db" id="recargar">Reload</div><div class="db" id="olvidar">Forget this iPhone</div><a class="db" id="cifrar" href="/cifrado" target="_blank" style="display:none">Cifrar la conexión</a></div>
+<div class="dr" id="frow"><span>Desbloquear el Mac con Face ID<b id="finfo" style="display:block;font-weight:400;font-size:12px;color:#8e8e93;margin-top:2px"></b></span><div class="db" id="factivar">Activar</div></div>
+<div class="dr" style="margin-bottom:0"><span id="ainfo">Conectado al Mac</span><div class="db" id="recargar">Recargar</div><div class="db" id="olvidar">Olvidar este iPhone</div><a class="db" id="cifrar" href="/cifrado" target="_blank" style="display:none">Cifrar la conexión</a></div>
 </div></div>
 </div></div>
 <div id="salidas"><div class="dp">
-<div class="sot">Mac sound output</div>
+<div class="sot">Salida de sonido del Mac</div>
 <div id="sol" class="scr"></div>
-<div class="dr" style="justify-content:flex-end;margin:10px 0 0"><div class="db" id="salc" style="background:#3a3a3c;padding:0 22px;margin-right:0">Close</div></div>
+<div class="dr" style="justify-content:flex-end;margin:10px 0 0"><div class="db" id="salc" style="background:#3a3a3c;padding:0 22px;margin-right:0">Cerrar</div></div>
 </div></div>
 <div id="par">
 <div class="pi">
-<div class="pt">Emparejar to your Mac</div>
-<div class="ps">Enter the 6-digit code shown on your Mac in the “Pair an iPhone” window. If you don't see it, open Escudero from Spotlight on your Mac and choose “Pair an iPhone…”.</div>
-<div class="ps" id="phint" style="display:none;color:#FAC775">Antes de emparejar, agrega esta página a la pantalla de inicio (Share › Add to Home Screen) y empareja desde ese ícono.</div>
+<div class="pt">Emparejar con el Mac</div>
+<div class="ps">Escribe el código de 6 cifras que muestra el Mac en la ventana «Emparejar un iPhone». Si no la ves, en el Mac abre Escudero desde Spotlight y toca «Emparejar un iPhone…».</div>
+<div class="ps" id="phint" style="display:none;color:#FAC775">Antes de emparejar, agrega esta página a la pantalla de inicio (Compartir › Agregar a inicio) y empareja desde ese ícono.</div>
 <div class="pc" id="pcod"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="pm" id="pmsg"></div>
 </div>
 <div class="pk" id="pkeys"><div class="pb" data-d="1">1</div><div class="pb" data-d="2">2</div><div class="pb" data-d="3">3</div><div class="pb" data-d="4">4</div><div class="pb" data-d="5">5</div><div class="pb" data-d="6">6</div><div class="pb" data-d="7">7</div><div class="pb" data-d="8">8</div><div class="pb" data-d="9">9</div><div class="pb" data-d="x" style="font-size:22px">Borrar</div><div class="pb" data-d="0">0</div><div></div></div>
 </div>
 <div id="cif">
-<div class="pt">Escudero now uses an encrypted connection</div>
-<div class="ps">This icon is no longer valid. Open the new Escudero icon. If you don't have it yet, open the encrypted panel and add it to your Home Screen (Share › Add to Home Screen). You can then delete this icon.</div>
-<div class="dr" style="margin-top:18px"><a class="db" id="cifir" href="/cifrado" target="_blank" style="background:#0F6E56">Open encrypted panel</a><a class="db" href="/cifrado" target="_blank">Another iPhone? Install the certificate</a></div>
+<div class="pt">Escudero ahora usa la conexión cifrada</div>
+<div class="ps">Este ícono ya no sirve: abre el ícono nuevo de Escudero. Si aún no lo tienes, abre el panel cifrado y agrégalo a la pantalla de inicio (Compartir › Agregar a inicio). Después puedes borrar este ícono.</div>
+<div class="dr" style="margin-top:18px"><a class="db" id="cifir" href="/cifrado" target="_blank" style="background:#0F6E56">Abrir el panel cifrado</a><a class="db" href="/cifrado" target="_blank">¿Otro iPhone? Instalar el certificado</a></div>
 </div>
 <div id="ini" class="scr"><div class="iw">
 <div class="ic1">
-<div class="pt">Last step: add Escudero to your Home Screen</div>
-<div class="ps">Así se abre como una app, a pantalla completa, y se empareja solo to your Mac.</div>
+<div class="pt">Último paso: deja Escudero en tu pantalla de inicio</div>
+<div class="ps">Así se abre como una app, a pantalla completa, y se empareja solo con el Mac.</div>
 </div>
 <div class="ic2">
-<div class="ip"><b>1</b><span>Tap the button <i>Share</i> de Safari (el cuadrado con una flecha hacia arriba). En iOS 26, si no lo ves, está dentro del botón <i>···</i>.</span></div>
-<div class="ip"><b>2</b><span>Choose <i>Add to Home Screen</i> (en iOS 26, primero toca <i>Ver más</i>) y toca <i>Agregar</i>.</span></div>
-<div class="ip"><b>3</b><span>Open Escudero from the new icon and turn your iPhone sideways. Keep the “Pair an iPhone” window open on your Mac until it says “Done”.</span></div>
-<div class="ps" style="margin-top:18px">Already have Escudero on your Home Screen? Open it and enter the code shown on your Mac.</div>
-<div class="dr" style="margin-top:22px"><div class="db" id="iniaqui" style="background:#3a3a3c">I'd rather use it here in Safari</div></div>
+<div class="ip"><b>1</b><span>Toca el botón <i>Compartir</i> de Safari (el cuadrado con una flecha hacia arriba). En iOS 26, si no lo ves, está dentro del botón <i>···</i>.</span></div>
+<div class="ip"><b>2</b><span>Elige <i>Agregar a inicio</i> (en iOS 26, primero toca <i>Ver más</i>) y toca <i>Agregar</i>.</span></div>
+<div class="ip"><b>3</b><span>Abre Escudero desde ese ícono nuevo y pon el iPhone horizontal. Deja abierta en el Mac la ventana «Emparejar un iPhone» hasta que diga «Listo».</span></div>
+<div class="ps" style="margin-top:18px">¿Ya tenías Escudero en la pantalla de inicio? Ábrelo y escribe el código que muestra el Mac.</div>
+<div class="dr" style="margin-top:22px"><div class="db" id="iniaqui" style="background:#3a3a3c">Prefiero usarlo aquí en Safari</div></div>
 </div>
 </div></div>
-<div id="rot"><div>Turn your iPhone sideways</div><div style="font-size:15px;color:#a1a1a6;margin-top:8px">If it doesn't rotate, turn off Portrait Orientation Lock in Control Center.</div></div>
+<div id="rot"><div>Pon el iPhone horizontal</div><div style="font-size:15px;color:#a1a1a6;margin-top:8px">Si no gira, quita el bloqueo de rotación en el Centro de control.</div></div>
 <script>
 (function(){
 var I={
@@ -482,12 +482,12 @@ function key(ic,lb,id){return '<div class="k" data-l="'+esc(lb)+'" data-id="'+es
 function grid(r,h,c){return '<div class="grid" style="grid-template-rows:repeat('+r+',minmax(0,1fr))'+(c?';grid-template-columns:repeat('+c+',minmax(0,1fr))':'')+'">'+h+'</div>';}
 function toast(t,ms,mal){var e=$("toast");t=String(t);e.textContent=t;e.style.background=mal?"#B3261E":"#f2f2f7";e.style.color=mal?"#fff":"#1c1c1e";e.style.opacity="1";clearTimeout(tt);tt=setTimeout(function(){e.style.opacity="0";},ms||Math.max(1100,Math.min(4500,t.length*50)));}
 function hace(ms){var s=Math.max(0,(Date.now()+C.skew-ms)/1000);if(s<60){return "recién";}var m=Math.round(s/60);if(m<60){return m+" min";}var h=Math.round(m/60);if(h<48){return h+" h";}return Math.round(h/24)+" d";}
-function cuando(ms){var t=hace(ms);return t=="recién"?"just now":t+" ago";}
+function cuando(ms){var t=hace(ms);return t=="recién"?t:"hace "+t;}
 function dia(ms){var d=new Date(ms);d.setHours(0,0,0,0);return d.getTime();}
-function desdeCuando(ms){var n=Math.round((dia(Date.now()+C.skew)-dia(ms))/86400000);if(n<=0){var d=new Date(ms);return "at "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}if(n==1){return "yesterday";}return n+" days ago";}
+function desdeCuando(ms){var n=Math.round((dia(Date.now()+C.skew)-dia(ms))/86400000);if(n<=0){var d=new Date(ms);return "las "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}if(n==1){return "ayer";}return "hace "+n+" días";}
 function vieja(c){var ss=c.sesiones||[];for(var i=0;i<ss.length;i++){if(!ss[i].reciente){return ss[i];}}return null;}
 function detalle(c){var ss=c.sesiones||[],s=ss[0];if(c.estado=="as"&&s){return s.nombre+" · "+(s.actividad||"espera tu respuesta");}if(c.estado=="wk"&&s){return s.actividad?s.actividad+" · "+s.nombre:s.nombre;}if(c.estado=="ha"&&s){return s.nombre+" · terminó "+cuando(s.desde);}if(s){return "sin actividad "+cuando(s.desde);}return "sin sesiones abiertas";}
-function resumen(c){var n=c.cuentas||{},p=[];if(n.te_necesita){p.push(n.te_necesita+(n.te_necesita>1?" need you":" needs you"));}if(n.trabajando){p.push(n.trabajando+" working");}if(n.libre){p.push(n.libre+(n.libre>1?" idle":" idle"));}if(c.viejas){var v=vieja(c);p.push(c.viejas+" unused"+(v?" since "+desdeCuando(v.desde):""));}return p.join(" · ");}
+function resumen(c){var n=c.cuentas||{},p=[];if(n.te_necesita){p.push(n.te_necesita+(n.te_necesita>1?" te necesitan":" te necesita"));}if(n.trabajando){p.push(n.trabajando+" trabajando");}if(n.libre){p.push(n.libre+(n.libre>1?" libres":" libre"));}if(c.viejas){var v=vieja(c);p.push(c.viejas+" sin usar"+(v?" desde "+desdeCuando(v.desde):""));}return p.join(" · ");}
 function mmss(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
 function tamano(b){if(b==null){return "";}if(b<1000){return Math.round(b)+" bytes";}var u=["KB","MB","GB","TB"],i=-1;do{b/=1000;i++;}while(b>=1000&&i<3);return String(b<10?b.toFixed(1):Math.round(b)).replace(".",",")+" "+u[i];}
 
@@ -517,29 +517,29 @@ var im=[$("clwb"),clawdGrande()];for(var i=0;i<im.length;i++){if(im[i].getAttrib
 
 /* Pintar */
 function banda(){var e=C.e;if(!e){return;}var c=e.claude,k=ST[c.estado]?c.estado:"sl",v=ST[k],n=(c.total!=null)?c.total:(c.sesiones||[]).length;app.className="s-"+k;$("st").textContent=v[0];$("st").style.color=v[1];$("sd").textContent=detalle(c);$("dot").style.display=k=="as"?"block":"none";var q=c.cuentas||{},r=(q.te_necesita||0)+(q.trabajando||0)+(q.libre||0);$("ses").textContent=r>0?(r==1?"1 activa":r+" activas"):(n==0?"sin sesiones":n+" en reposo");$("tapp").textContent=e.app.nombre||"App";if(C.kAnt&&C.kAnt!=k&&k=="ha"&&(C.kAnt=="wk"||C.kAnt=="as")){C.fiesta=Date.now()+6000;setTimeout(pintarClawd,6100);}C.kAnt=k;pintarClawd();}
-function aviso(){var a=$("aviso"),e=C.e;if(e&&C.ok&&!e.mac.accesibilidad&&C.t!="cl"&&C.t!="dock"&&C.t!="at"){a.textContent="En el Mac falta el permiso de Accesibilidad: los shortcuts, los títulos y las ventanas aún no funcionan.";a.className="on";}else{a.className="";}}
+function aviso(){var a=$("aviso"),e=C.e;if(e&&C.ok&&!e.mac.accesibilidad&&C.t!="cl"&&C.t!="dock"&&C.t!="at"){a.textContent="En el Mac falta el permiso de Accesibilidad: los atajos, los títulos y las ventanas aún no funcionan.";a.className="on";}else{a.className="";}}
 function htmlBotones(){var e=C.e,b=(e&&e.app.botones)||[],n=C.r*4,h="";for(var i=0;i<n;i++){var x=b[i];h+=x?key(x.icono,x.etiqueta,x.id):'<div class="k vacio"></div>';}return h;}
 function rApp(){pg.className=C.r==2?"big":"";pg.innerHTML='<div class="av"><div class="cx" id="cx"></div>'+grid(C.r,htmlBotones())+'</div>';C.ctxId="";rCtx();}
-function subtitulo(a){if(a.permiso=="preguntar"){return "Falta un permiso";}if(a.permiso=="no"){return "Sin permiso";}if(a.navegador){var n=a.navegador.total;return n==0?"No windows open":(n==1?"1 pestaña":n+" pestañas");}if(a.finder){return a.finder.carpeta||"Escritorio";}if(a.musica){var s=a.musica.estado;return s=="sonando"?"Playing":(s=="pausa"?"Paused":"Nothing playing");}return a.juego=="general"?"General buttons":"Buttons for "+a.nombre;}
-function htmlPestanas(n){if(!n.pestanas.length){return '<div class="cvac">No open windows.</div>';}var h='<div class="tl scr" id="tl">';for(var i=0;i<n.pestanas.length;i++){var p=n.pestanas[i];h+='<div class="tr'+(i+1==n.actual?' on':'')+'" data-i="'+(i+1)+'"><div class="one trt">'+esc(p.t)+'</div>'+(p.s?'<div class="one trs">'+esc(p.s)+'</div>':'')+'</div>';}if(n.total>n.pestanas.length){h+='<div class="cvac" style="padding:4px 6px 8px">y '+(n.total-n.pestanas.length)+' más</div>';}return h+'</div>';}
+function subtitulo(a){if(a.permiso=="preguntar"){return "Falta un permiso";}if(a.permiso=="no"){return "Sin permiso";}if(a.navegador){var n=a.navegador.total;return n==0?"Sin ventanas abiertas":(n==1?"1 pestaña":n+" pestañas");}if(a.finder){return a.finder.carpeta||"Escritorio";}if(a.musica){var s=a.musica.estado;return s=="sonando"?"Sonando":(s=="pausa"?"En pausa":"Nada sonando");}return a.juego=="general"?"Botones generales":"Botones de "+a.nombre;}
+function htmlPestanas(n){if(!n.pestanas.length){return '<div class="cvac">No hay ventanas abiertas.</div>';}var h='<div class="tl scr" id="tl">';for(var i=0;i<n.pestanas.length;i++){var p=n.pestanas[i];h+='<div class="tr'+(i+1==n.actual?' on':'')+'" data-i="'+(i+1)+'"><div class="one trt">'+esc(p.t)+'</div>'+(p.s?'<div class="one trs">'+esc(p.s)+'</div>':'')+'</div>';}if(n.total>n.pestanas.length){h+='<div class="cvac" style="padding:4px 6px 8px">y '+(n.total-n.pestanas.length)+' más</div>';}return h+'</div>';}
 function htmlFinder(f){var h='';
-if(!f.seleccion){h+='<div class="fn" style="color:#a1a1a6;font-weight:400">Nothing selected</div><div class="fk">Select an item to tag it.</div>';}
+if(!f.seleccion){h+='<div class="fn" style="color:#a1a1a6;font-weight:400">Nada seleccionado</div><div class="fk">Selecciona algo para ponerle etiqueta.</div>';}
 else if(f.seleccion==1){h+='<div class="one fn">'+esc(f.nombre)+'</div><div class="one fk">'+esc(f.clase)+(f.tamano!=null?(f.clase?" · ":"")+tamano(f.tamano):"")+'</div>';}
 else{h+='<div class="one fn">'+f.seleccion+' ítems seleccionados</div><div class="one fk">'+esc(f.nombre)+' y '+(f.seleccion-1)+' más</div>';}
 h+='<div class="tgs">';for(var i=0;i<TAGO.length;i++){var n=TAGO[i];h+='<div class="tg'+(n?'':' tg0')+(f.seleccion&&f.etiqueta==n?' sel':'')+(f.seleccion?'':' off')+'" data-n="'+n+'"'+(n?' style="background:'+TAGC[n]+'"':'')+'>'+(n?'':'×')+'</div>';}return h+'</div>';}
 function htmlMusica(m){var h='<div class="mz"><div class="mtop"><div class="mart" id="mart">'+svg("music")+'</div><div class="mtx">';
-if(m.estado=="detenida"){h+='<div class="mtt" style="color:#a1a1a6">Nothing playing</div><div class="mta">Tap Play to start.</div>';}
-else{h+='<div class="mtt">'+esc(m.cancion||"Untitled")+'</div>'+(m.artista?'<div class="one mta">'+esc(m.artista)+'</div>':'')+(m.album?'<div class="one mta">'+esc(m.album)+'</div>':'');}
+if(m.estado=="detenida"){h+='<div class="mtt" style="color:#a1a1a6">Nada sonando</div><div class="mta">Toca reproducir para empezar.</div>';}
+else{h+='<div class="mtt">'+esc(m.cancion||"Sin título")+'</div>'+(m.artista?'<div class="one mta">'+esc(m.artista)+'</div>':'')+(m.album?'<div class="one mta">'+esc(m.album)+'</div>':'');}
 h+='</div></div>';if(m.estado!="detenida"&&m.duracion){h+='<div class="msl" id="ms"><div class="msf" id="msf"></div><div class="mtm"><span id="mpos">0:00</span><span>'+mmss(m.duracion)+'</span></div></div>';}
 return h+'<div class="mbt"><div class="mt" data-c="anterior">'+svg("prev")+'</div><div class="mt" data-c="reproducir">'+svg(m.estado=="sonando"?"pause":"play")+'</div><div class="mt" data-c="siguiente">'+svg("next")+'</div></div></div>';}
 function rCtx(){var x=$("cx");if(!x||!C.e){return;}var a=C.e.app,l=$("tl"),arriba=l?l.scrollTop:-1,h='<div class="chd"><div class="ai" id="ai"></div><div class="chn"><div class="one ctt">'+esc(a.nombre||"App")+'</div><div class="one cst">'+esc(subtitulo(a))+'</div></div></div><div class="cbd">';
-if(a.permiso=="preguntar"){h+='<div class="cmsg">Para mostrar aquí '+esc(QUE[a.id]||"its information")+', Escudero necesita permiso para ver '+esc(a.nombre)+'. Your Mac will ask for permission only once.</div><div class="cbtn" data-c="permitir">Request permission on Mac</div>';}
-else if(a.permiso=="no"){h+='<div class="cmsg">Escudero doesn't have permission to view '+esc(a.nombre)+'.</div><div class="cvac" style="margin-top:10px">En el Mac: Settings del System › Privacidad y seguridad › Automatización › Escudero.</div>';}
+if(a.permiso=="preguntar"){h+='<div class="cmsg">Para mostrar aquí '+esc(QUE[a.id]||"su información")+', Escudero necesita permiso para ver '+esc(a.nombre)+'. El Mac lo pregunta una sola vez.</div><div class="cbtn" data-c="permitir">Pedir permiso en el Mac</div>';}
+else if(a.permiso=="no"){h+='<div class="cmsg">Escudero no tiene permiso para ver '+esc(a.nombre)+'.</div><div class="cvac" style="margin-top:10px">En el Mac: Ajustes del Sistema › Privacidad y seguridad › Automatización › Escudero.</div>';}
 else if(a.navegador){h+=htmlPestanas(a.navegador);}
 else if(a.finder){h+=htmlFinder(a.finder);}
 else if(a.musica){h+=htmlMusica(a.musica);}
 else if(a.titulo){h+='<div class="ctit">'+esc(a.titulo)+'</div>';}
-else{h+='<div class="cvac">'+(C.e.mac.accesibilidad?"No window is currently in front.":"The window title will appear here once Accessibility permission is granted.")+'</div>';}
+else{h+='<div class="cvac">'+(C.e.mac.accesibilidad?"Sin ventana al frente.":"Con el permiso de Accesibilidad aquí aparece el título de la ventana.")+'</div>';}
 x.innerHTML=h+'</div>';pintarIcono();pedirIcono(a.id);
 if(a.musica){pintarPortada();pedirPortada(a.musica.portada);tickMusica();}
 l=$("tl");if(l){if(arriba>=0&&C.ctxId==a.id){l.scrollTop=arriba;}if(C.ctxId!=a.id||C.tabAct!=a.navegador.actual){verActual(l);}}
@@ -547,13 +547,13 @@ C.ctxId=a.id;C.tabAct=a.navegador?a.navegador.actual:0;}
 function verActual(l){var o=l.querySelector(".tr.on");if(!o){return;}var t=o.offsetTop,b=t+o.offsetHeight;if(t<l.scrollTop||b>l.scrollTop+l.clientHeight){l.scrollTop=Math.max(0,t-(l.clientHeight-o.offsetHeight)/2);}}
 function posMusica(m){if(!m||m.posicion==null){return 0;}var p=m.posicion;if(m.estado=="sonando"){p+=(Date.now()+C.skew-m.leido)/1000;}if(m.duracion){p=Math.min(p,m.duracion);}return Math.max(0,p);}
 function tickMusica(){if(C.t!="app"||!C.e||!C.e.app.musica||C.drag=="mus"){return;}var m=C.e.app.musica,f=$("msf"),t=$("mpos");if(!f||!t||!m.duracion){return;}var p=posMusica(m);f.style.width=(100*p/m.duracion)+"%";t.textContent=mmss(p);}
-function rSys(){var h=key("prev","Previous","sistema.anterior")+key("play","Play","sistema.reproducir")+key("next","Next","sistema.siguiente")+key("mute","Mute","sistema.silencio")+key("shot","Screenshot","sistema.captura")+key("sundown","Brightness −","sistema.brillo_menos")+key("sunup","Brightness +","sistema.brillo_mas")+key("kbdown","Keyboard backlight −","sistema.teclado_menos")+key("kbup","Keyboard backlight +","sistema.teclado_mas")+key("lock","Bloquear","sistema.bloquear")+'<div id="sl" style="grid-column:1 / span 3;position:relative;background:#2c2c2e;border-radius:14px;overflow:hidden;cursor:pointer"><div id="slf" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#0F6E56"></div><div style="position:relative;display:flex;align-items:center;height:100%;padding:0 22px;font-size:17px;pointer-events:none">'+svg("vol","width:30px;height:30px;margin-right:12px")+'Volumen<span id="slv" style="margin-left:auto;font-weight:600">—</span></div></div>'+'<div class="k ksal" id="sal"><span id="sali"></span><div class="salt"><div class="one" style="font-size:12px;color:#a1a1a6">Suena por</div><div class="one" id="saln" style="font-size:15px;font-weight:600">—</div></div></div>';pg.className="";pg.innerHTML=grid(3,h,5);marcas();}
+function rSys(){var h=key("prev","Anterior","sistema.anterior")+key("play","Reproducir","sistema.reproducir")+key("next","Siguiente","sistema.siguiente")+key("mute","Silencio","sistema.silencio")+key("shot","Captura","sistema.captura")+key("sundown","Brillo −","sistema.brillo_menos")+key("sunup","Brillo +","sistema.brillo_mas")+key("kbdown","Luz teclado −","sistema.teclado_menos")+key("kbup","Luz teclado +","sistema.teclado_mas")+key("lock","Bloquear","sistema.bloquear")+'<div id="sl" style="grid-column:1 / span 3;position:relative;background:#2c2c2e;border-radius:14px;overflow:hidden;cursor:pointer"><div id="slf" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#0F6E56"></div><div style="position:relative;display:flex;align-items:center;height:100%;padding:0 22px;font-size:17px;pointer-events:none">'+svg("vol","width:30px;height:30px;margin-right:12px")+'Volumen<span id="slv" style="margin-left:auto;font-weight:600">—</span></div></div>'+'<div class="k ksal" id="sal"><span id="sali"></span><div class="salt"><div class="one" style="font-size:12px;color:#a1a1a6">Suena por</div><div class="one" id="saln" style="font-size:15px;font-weight:600">—</div></div></div>';pg.className="";pg.innerHTML=grid(3,h,5);marcas();}
 function salActual(e){var s=(e&&e.sistema.salidas)||[];for(var i=0;i<s.length;i++){if(s[i].actual){return s[i];}}return null;}
 function marcas(){var e=C.e;if(!e){return;}var m=pg.querySelector('[data-id="sistema.silencio"]');if(m){m.className="k"+(e.sistema.silencio?" on":"");}if(!C.drag){var v=e.sistema.volumen,f=$("slf"),t=$("slv");if(f&&t){var p=(v==null)?null:Math.round(v*100);f.style.width=(p==null?0:p)+"%";t.textContent=p==null?"—":p+" %";if(p!=null){C.vol=p;}}}
 var so=salActual(e),n=$("saln"),ic=$("sali");if(n&&ic){var tx=so?so.nombre:"—",ti=so?so.tipo:"otra";if(n.textContent!=tx){n.textContent=tx;}if(ic.getAttribute("data-t")!=ti){ic.innerHTML=svg(SALI[ti]||"vol");ic.setAttribute("data-t",ti);}}}
 /* Lista de salidas de sonido (se abre al tocar «Suena por»); se redibuja solo si cambió */
-function rSal(){var s=(C.e&&C.e.sistema.salidas)||[],firma=JSON.stringify(s),l=$("sol");if(firma==C.firmaSal&&l.firstChild){return;}C.firmaSal=firma;var h="";if(!s.length){h='<div class="cvac" style="padding:8px 2px">Your Mac has no available sound outputs.</div>';}
-for(var i=0;i<s.length;i++){var x=s[i];h+='<div class="so'+(x.actual?' on':'')+'" data-o="'+esc(x.id)+'" data-u="'+esc(x.uid)+'" data-n="'+esc(x.nombre)+'">'+svg(SALI[x.tipo]||"vol")+'<div class="one" style="flex:1 1 auto;min-width:0">'+esc(x.nombre)+'</div>'+(x.actual?'<span class="sok">Playing here</span>':'')+'</div>';}l.innerHTML=h;}
+function rSal(){var s=(C.e&&C.e.sistema.salidas)||[],firma=JSON.stringify(s),l=$("sol");if(firma==C.firmaSal&&l.firstChild){return;}C.firmaSal=firma;var h="";if(!s.length){h='<div class="cvac" style="padding:8px 2px">El Mac no muestra salidas de sonido.</div>';}
+for(var i=0;i<s.length;i++){var x=s[i];h+='<div class="so'+(x.actual?' on':'')+'" data-o="'+esc(x.id)+'" data-u="'+esc(x.uid)+'" data-n="'+esc(x.nombre)+'">'+svg(SALI[x.tipo]||"vol")+'<div class="one" style="flex:1 1 auto;min-width:0">'+esc(x.nombre)+'</div>'+(x.actual?'<span class="sok">Suena aquí</span>':'')+'</div>';}l.innerHTML=h;}
 function abrirSalidas(){C.firmaSal="";rSal();$("salidas").className="open";}
 function filaSesion(s,sel){var x=EST[s.estado]||EST.libre,sub=(s.proyecto&&s.proyecto!=s.nombre?s.proyecto+" · ":"")+(s.actividad||x[0]);return '<div class="sr'+(s.reciente?'':' vj')+(sel&&s.clave==sel?' sel':'')+'" data-s="'+esc(s.id||"")+'" data-k="'+esc(s.clave||"")+'"><span class="srp" style="background:'+x[1]+'"></span><div style="min-width:0;flex:1 1 auto"><div class="one srn">'+esc(s.nombre)+'</div><div class="one srs">'+esc(sub)+'</div></div><span class="srt">'+esc(hace(s.desde))+'</span></div>';}
 function sesionPorClave(ss,k){for(var i=0;i<ss.length;i++){if(k&&ss[i].clave==k){return ss[i];}}return null;}
@@ -564,8 +564,8 @@ function md(t){var s=esc(t);s=s.replace(/```[^\n`]*\n?([\s\S]*?)```/g,function(m
 function htmlMensaje(x){if(x.de=="pasos"){return '<div class="mr"><div class="m pa">'+esc(x.texto)+'</div></div>';}var k=x.de=="tu"?"tu":(x.de=="pregunta"?"pr":"cl");return '<div class="mr '+k+'"><div class="m">'+(k=="pr"?"<b>Te pregunta</b>\n":"")+md(x.texto)+'</div></div>';}
 function hm(ms){var d=new Date(ms);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
 function renuevaFrase(ms){var n=Math.round((dia(ms)-dia(Date.now()+C.skew))/86400000);return n<=0?"a las "+hm(ms):(n==1?"mañana a las "+hm(ms):"el "+DIAS[new Date(ms).getDay()]+" a las "+hm(ms));}
-/* Aviso de que se llegó al límite for your plan (Claude Code lo anota en la conversación) */
-function htmlLimite(l){if(!l||!l.vuelve){return "";}return '<div class="cvu"><div class="one" style="flex:1 1 auto;color:#FAC775">You've reached the limit '+(l.tipo=="semana"?"for the week":(l.tipo=="cinco"?"of 5 hours":"for your plan"))+': resets '+renuevaFrase(l.vuelve)+'</div></div>';}
+/* Aviso de que se llegó al límite del plan (Claude Code lo anota en la conversación) */
+function htmlLimite(l){if(!l||!l.vuelve){return "";}return '<div class="cvu"><div class="one" style="flex:1 1 auto;color:#FAC775">Llegaste al límite '+(l.tipo=="semana"?"de la semana":(l.tipo=="cinco"?"de 5 horas":"del plan"))+': se renueva '+renuevaFrase(l.vuelve)+'</div></div>';}
 /* Se vuelve a dibujar solo si cambió algo; si solo cambió lo que hace la sesión, cambia esa línea y nada más */
 function pintarConversacion(){var c=C.e.claude,ss=c.sesiones||[],k=claveMostrada(c),s=sesionPorClave(ss,k),cv=c.conversacion,seg=location.protocol=="https:",ahora=Date.now(),d=$("clv");if(!d){return;}
 if(cv&&cv.sesion!=k){cv=null;}
@@ -574,16 +574,16 @@ var x=s?(EST[s.estado]||EST.libre):null,sub=s?(s.proyecto&&s.proyecto!=s.nombre?
 var firma=JSON.stringify([k,s?[s.nombre,s.proyecto,s.estado,s.id]:null,cv,c.limite,seg,cargando,s?"":[c.estado,ss.length,c.total]]);
 if(d.firstChild&&firma==C.firmaCv){var st=$("cvsub");if(st&&st.textContent!=sub){st.textContent=sub;}return;}C.firmaCv=firma;
 var l=$("cvl"),abajo=!l||l.scrollHeight-l.scrollTop-l.clientHeight<48,arriba=l?l.scrollTop:0,misma=C.cvMostrada==k,h;C.cvMostrada=k;
-if(!s){var kk=ST[c.estado]?c.estado:"sl",v=ST[kk];h='<div class="cv" style="align-items:center;justify-content:center;padding:10px 18px;box-sizing:border-box;text-align:center"><div class="chg" id="chgc"><div class="ch"></div></div><div style="font-size:22px;font-weight:600;margin-top:4px;color:'+v[1]+'">'+v[0]+'</div><div style="font-size:14px;color:#a1a1a6;margin-top:4px">'+esc(ss.length?resumen(c):"No Claude Code sessions are open")+'</div></div>';}
-else{var espera=s.estado=="te_necesita";h='<div class="cv"><div class="cvh"><span class="srp" style="background:'+x[1]+'"></span><div style="min-width:0;flex:1 1 auto"><div class="one cvn">'+esc(s.nombre)+'</div><div class="one cvs" id="cvsub">'+esc(sub)+'</div></div>'+(s.id?'<div class="cvb'+(espera?' te':'')+'" data-s="'+esc(s.id)+'" data-a="'+(espera?"claude.te_espera":"claude.abrir")+'">'+(espera?"Reply on Mac":"Open on Mac")+'</div>':'')+'</div><div class="cvl scr" id="cvl">';
-if(!cv&&!seg){h+='<div class="cvx" style="padding-top:36px">The conversation is only available over the encrypted connection.</div>';}
-else if(!cv){h+='<div class="cvx" style="padding-top:36px">'+(cargando?"Loading conversation…":"No messages to show yet.")+'</div>';}
-else{if(cv.antes){h+='<div class="cvx">Earlier messages are on your Mac</div>';}if(!cv.mensajes.length){h+='<div class="cvx" style="padding-top:36px">No messages to show yet.</div>';}for(var i=0;i<cv.mensajes.length;i++){h+=htmlMensaje(cv.mensajes[i]);}}
+if(!s){var kk=ST[c.estado]?c.estado:"sl",v=ST[kk];h='<div class="cv" style="align-items:center;justify-content:center;padding:10px 18px;box-sizing:border-box;text-align:center"><div class="chg" id="chgc"><div class="ch"></div></div><div style="font-size:22px;font-weight:600;margin-top:4px;color:'+v[1]+'">'+v[0]+'</div><div style="font-size:14px;color:#a1a1a6;margin-top:4px">'+esc(ss.length?resumen(c):"No hay sesiones de Claude Code abiertas")+'</div></div>';}
+else{var espera=s.estado=="te_necesita";h='<div class="cv"><div class="cvh"><span class="srp" style="background:'+x[1]+'"></span><div style="min-width:0;flex:1 1 auto"><div class="one cvn">'+esc(s.nombre)+'</div><div class="one cvs" id="cvsub">'+esc(sub)+'</div></div>'+(s.id?'<div class="cvb'+(espera?' te':'')+'" data-s="'+esc(s.id)+'" data-a="'+(espera?"claude.te_espera":"claude.abrir")+'">'+(espera?"Responder en el Mac":"Abrir en el Mac")+'</div>':'')+'</div><div class="cvl scr" id="cvl">';
+if(!cv&&!seg){h+='<div class="cvx" style="padding-top:36px">La conversación se ve solo con la conexión cifrada.</div>';}
+else if(!cv){h+='<div class="cvx" style="padding-top:36px">'+(cargando?"Leyendo la conversación…":"Aún no hay mensajes que mostrar.")+'</div>';}
+else{if(cv.antes){h+='<div class="cvx">Los mensajes anteriores están en el Mac</div>';}if(!cv.mensajes.length){h+='<div class="cvx" style="padding-top:36px">Aún no hay mensajes que mostrar.</div>';}for(var i=0;i<cv.mensajes.length;i++){h+=htmlMensaje(cv.mensajes[i]);}}
 h+='</div>'+htmlLimite(c.limite)+'</div>';}
 d.innerHTML=h;var g=$("chgc");if(g){g.appendChild(clawdGrande());}l=$("cvl");if(l){if(misma&&!abajo){l.scrollTop=arriba;}else{l.scrollTop=l.scrollHeight;}}}
 function pintarSesiones(){var c=C.e.claude,ss=c.sesiones||[],k=claveMostrada(c),d=$("cll"),firma=JSON.stringify([ss,c.total,k,C.tick||0]);if(!d||(d.firstChild&&firma==C.firmaLs)){return;}C.firmaLs=firma;var l=$("sesl"),arriba=l?l.scrollTop:0,h;
-if(!ss.length){h='<div class="dkv">No Claude Code sessions are open</div>';}
-else{h='<div class="tl scr" id="sesl">';var grupo=false;for(var i=0;i<ss.length;i++){var s=ss[i];if(!s.reciente&&!grupo){grupo=true;h+='<div class="sgr">Unused since '+esc(desdeCuando(s.desde))+'</div>';}h+=filaSesion(s,k);}if(c.total>ss.length){h+='<div class="sgr">y '+(c.total-ss.length)+' más</div>';}h+='</div>';}
+if(!ss.length){h='<div class="dkv">No hay sesiones de Claude Code abiertas</div>';}
+else{h='<div class="tl scr" id="sesl">';var grupo=false;for(var i=0;i<ss.length;i++){var s=ss[i];if(!s.reciente&&!grupo){grupo=true;h+='<div class="sgr">Sin usar desde '+esc(desdeCuando(s.desde))+'</div>';}h+=filaSesion(s,k);}if(c.total>ss.length){h+='<div class="sgr">y '+(c.total-ss.length)+' más</div>';}h+='</div>';}
 d.innerHTML=h;l=$("sesl");if(l&&arriba){l.scrollTop=arriba;}}
 /* Claude: a la izquierda la conversación de la sesión elegida; a la derecha, las sesiones (tocar una la elige) */
 function rCl(){var e=C.e;if(!e){pg.innerHTML="";return;}if(!$("clv")){pg.className="";pg.innerHTML='<div id="clv" style="position:absolute;left:0;top:0;bottom:0;width:calc(58% - 4px)"></div><div id="cll" style="position:absolute;right:0;top:0;bottom:0;width:calc(42% - 4px)"></div>';C.firmaCv="";C.firmaLs="";}pintarConversacion();pintarSesiones();}
@@ -595,27 +595,27 @@ function encendido(m){if(m<60){return "hace "+m+" min";}var h=Math.round(m/60);i
 function filaMac(ic,et,val,sub,pct,col,alerta){return '<div class="mf">'+svg(ic)+'<div class="mfx"><div style="display:flex;align-items:baseline"><span class="one mfe" style="flex:1 1 auto;min-width:0">'+et+'</span><span class="mfv"'+(alerta?' style="color:'+col+'"':'')+'>'+val+'</span></div>'+(sub?'<div class="one mfs">'+sub+'</div>':'')+(pct!=null?'<div class="mfb"><div style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+col+'"></div></div>':'')+'</div></div>';}
 function nivel(p,amb,roj){return p>=roj?"#E24B4A":(p>=amb?"#EF9F27":"#5DCAA5");}
 function pintarMedidas(){var d=$("mst"),m=C.e&&C.e.medidas;if(!d){return;}var firma=JSON.stringify(m);if(d.firstChild&&firma==C.firmaMd){return;}C.firmaMd=firma;
-if(!m||!m.leido){d.innerHTML='<div class="cvx" style="margin:auto 0">Checking your Mac…</div>';return;}var h="";
-if(m.bateria!=null){var b=m.bateria,cb=b<=10?"#E24B4A":(b<=20?"#EF9F27":"#5DCAA5"),sb=m.cargando?"Charging"+(m.minutos?" · full in "+lapsoMin(m.minutos):""):(m.enchufado?(b>=99?"Charged · plugged in":"Plugged in"):"On battery"+(m.minutos?" · remaining "+lapsoMin(m.minutos):""));h+=filaMac("bat","Battery",b+" %",sb,b,cb,b<=20&&!m.enchufado);}
+if(!m||!m.leido){d.innerHTML='<div class="cvx" style="margin:auto 0">Midiendo el Mac…</div>';return;}var h="";
+if(m.bateria!=null){var b=m.bateria,cb=b<=10?"#E24B4A":(b<=20?"#EF9F27":"#5DCAA5"),sb=m.cargando?"Cargando"+(m.minutos?" · llena en "+lapsoMin(m.minutos):""):(m.enchufado?(b>=99?"Cargada · enchufado":"Enchufado"):"Con batería"+(m.minutos?" · quedan "+lapsoMin(m.minutos):""));h+=filaMac("bat","Batería",b+" %",sb,b,cb,b<=20&&!m.enchufado);}
 var cc=nivel(m.cpu||0,60,85);h+=filaMac("cpu","Procesador",m.cpu==null?"—":m.cpu+" %","",m.cpu||0,cc,(m.cpu||0)>=85);
 var cm=m.presion=="critica"?"#E24B4A":(m.presion=="alta"?"#EF9F27":"#5DCAA5");h+=filaMac("mem","Memoria",m.memoria+" %",gb(m.memoriaUsada)+" de "+gb(m.memoriaTotal)+" GB"+(m.presion!="normal"?" · presión "+(m.presion=="alta"?"alta":"crítica"):""),m.memoria,cm,m.presion!="normal");
 h+=filaMac("red","Red","↓ "+velocidad(m.bajada),"↑ "+velocidad(m.subida),null,"",false);
-var usado=m.discoTotal>0?100*(1-m.discoLibre/m.discoTotal):0,cd=m.discoLibre<10?"#E24B4A":(m.discoLibre<30?"#EF9F27":"#5DCAA5");h+=filaMac("disco","Storage",gb(m.discoLibre)+" GB free","de "+gb(m.discoTotal)+" GB",usado,cd,m.discoLibre<30);
+var usado=m.discoTotal>0?100*(1-m.discoLibre/m.discoTotal):0,cd=m.discoLibre<10?"#E24B4A":(m.discoLibre<30?"#EF9F27":"#5DCAA5");h+=filaMac("disco","Disco",gb(m.discoLibre)+" GB libres","de "+gb(m.discoTotal)+" GB",usado,cd,m.discoLibre<30);
 var TT={normal:["Normal",""],tibio:["Tibio","#EF9F27"],alto:["Alta","#E24B4A"],critico:["Crítica","#E24B4A"]},tt=TT[m.temperatura]||TT.normal;h+=filaMac("temp","Temperatura",tt[0],"Encendido "+encendido(m.encendido||0),null,tt[1],!!tt[1]);
 d.innerHTML=h;}
 function rMac(){var h="";for(var i=0;i<VEN.length;i++){h+=key("v_"+VEN[i][0],VEN[i][1],"ventana."+VEN[i][0]);}pg.className="";pg.innerHTML='<div class="mst" id="mst"></div><div class="mvg">'+grid(3,h,4)+'</div>';C.firmaMd="";pintarMedidas();}
 /* Dock: las apps abiertas en el Mac, en el orden de su Dock. Se ven tres filas; si hay más, se desliza.
    Se vuelve a dibujar solo si cambió la lista o el alto de la pantalla, sin perder lo deslizado */
 function rDock(){var e=C.e;if(!e){pg.innerHTML="";return;}var d=e.dock||[],alto=Math.max(56,Math.floor((pg.clientHeight-16)/3)),firma=JSON.stringify(d)+"|"+alto,l=$("dk");if(firma==C.firmaDk&&l){return;}C.firmaDk=firma;var arriba=l?l.scrollTop:0,h="";
-if(!d.length){h='<div class="dkv" id="dk">No apps are open on your Mac</div>';}
+if(!d.length){h='<div class="dkv" id="dk">No hay apps abiertas en el Mac</div>';}
 else{h='<div class="tl scr" id="dk"><div class="dkg" style="grid-auto-rows:'+alto+'px">';for(var i=0;i<d.length;i++){var x=d[i];h+='<div class="dk'+(x.frente?' on':'')+(x.oculta?' hid':'')+'" data-p="'+esc(x.pid)+'" data-b="'+esc(x.id)+'" data-n="'+esc(x.nombre)+'"><div class="dkw"><div class="dki" data-ic="'+esc(x.id)+'"></div>'+(x.aviso?'<span class="dkb">'+esc(x.aviso)+'</span>':'')+'</div><div class="one dkn">'+esc(x.nombre)+'</div></div>';}h+='</div></div>';}
 pg.className="";pg.innerHTML=h;pintarIconosDock();l=$("dk");if(l&&arriba){l.scrollTop=arriba;}}
-/* Shortcuts: los de la carpeta «Escudero» de la app Shortcuts del Mac. Tres filas a la vista, como el Dock;
+/* Atajos: los de la carpeta «Escudero» de la app Atajos del Mac. Tres filas a la vista, como el Dock;
    se vuelve a dibujar solo si cambió algo, sin perder lo deslizado */
-function rAt(){var e=C.e;if(!e){pg.innerHTML="";return;}var a=e.shortcuts||{},d=a.lista||[],alto=Math.max(56,Math.floor((pg.clientHeight-16)/3)),firma=JSON.stringify(a)+"|"+alto,l=$("at");if(firma==C.firmaAt&&l){return;}C.firmaAt=firma;var arriba=l?l.scrollTop:0,h="";
-if(!a.leido){h='<div class="dkv" id="at">Loading Mac shortcuts…</div>';}
-else if(!a.carpeta){h='<div class="dkv" id="at"><div>En la app Shortcuts del Mac, crea una carpeta llamada «Escudero» y pon ahí los shortcuts que quieras usar desde aquí.'+(a.total?'<div class="atx">You currently have '+(a.total==1?'1 atajo':a.total+' shortcuts')+' on your Mac, outside that folder.</div>':'')+'</div></div>';}
-else if(!d.length){h='<div class="dkv" id="at">La carpeta «Escudero» de la app Shortcuts está vacía. Drag them there los shortcuts que quieras usar desde aquí.</div>';}
+function rAt(){var e=C.e;if(!e){pg.innerHTML="";return;}var a=e.atajos||{},d=a.lista||[],alto=Math.max(56,Math.floor((pg.clientHeight-16)/3)),firma=JSON.stringify(a)+"|"+alto,l=$("at");if(firma==C.firmaAt&&l){return;}C.firmaAt=firma;var arriba=l?l.scrollTop:0,h="";
+if(!a.leido){h='<div class="dkv" id="at">Leyendo los atajos del Mac…</div>';}
+else if(!a.carpeta){h='<div class="dkv" id="at"><div>En la app Atajos del Mac, crea una carpeta llamada «Escudero» y pon ahí los atajos que quieras usar desde aquí.'+(a.total?'<div class="atx">Ahora tienes '+(a.total==1?'1 atajo':a.total+' atajos')+' en el Mac, fuera de esa carpeta.</div>':'')+'</div></div>';}
+else if(!d.length){h='<div class="dkv" id="at">La carpeta «Escudero» de la app Atajos está vacía. Arrastra ahí los atajos que quieras usar desde aquí.</div>';}
 else{h='<div class="tl scr" id="at"><div class="dkg" style="grid-auto-rows:'+alto+'px">';for(var i=0;i<d.length;i++){var x=d[i];h+='<div class="dk at'+(x.corriendo?' on':'')+(x.fallo?' bad':'')+'" data-a="'+esc(x.id)+'" data-n="'+esc(x.nombre)+'"><div class="dkw"><div class="dki ati" style="background-color:'+colorAtajo(x.id)+'">'+svg("atajo")+'</div>'+(x.fallo?'<span class="dkb">!</span>':'')+'</div><div class="dkn atn">'+esc(x.nombre)+'</div></div>';}h+='</div></div>';}
 pg.className="";pg.innerHTML=h;l=$("at");if(l&&arriba){l.scrollTop=arriba;}}
 function pintarIconosDock(){var v=pg.querySelectorAll(".dki");for(var i=0;i<v.length;i++){if(v[i].className!="dki"){continue;}var id=v[i].getAttribute("data-ic"),u=id?ICO[id]:"-";if(u&&u!="-"){v[i].style.backgroundImage='url("'+u+'")';v[i].className="dki ok";}else if(u=="-"){v[i].innerHTML=svg("apps");v[i].className="dki no";}else{pedirIcono(id);}}}
@@ -624,9 +624,9 @@ function show(){var t=document.querySelectorAll(".tb");for(var i=0;i<t.length;i+
 function firmaB(a){return a.id+"|"+a.juego+"|"+JSON.stringify(a.botones);}
 function firmaC(a){var m=a.musica;return JSON.stringify([a.nombre,a.titulo,a.permiso,a.navegador,a.finder,m?[m.estado,m.cancion,m.artista,m.album,m.duracion,m.portada]:null]);}
 function aplicar(e){var antes=C.e;C.e=e;banda();aviso();if(C.t=="app"){if(!antes||!$("cx")||firmaB(antes.app)!=firmaB(e.app)){rApp();}else if(firmaC(antes.app)!=firmaC(e.app)){if(C.drag){C.pend=true;}else{rCtx();}}else{tickMusica();}}else if(C.t=="sys"){if(!$("sl")){rSys();}else{marcas();}}else if(C.t=="dock"){rDock();}else if(C.t=="at"){rAt();}else if(C.t=="mac"){if(!$("mst")){rMac();}else{pintarMedidas();}}else{rCl();}if($("salidas").className=="open"){rSal();}dAplicar();fAplicar();}
-function sinConexion(){C.ok=false;app.className="s-sl";$("st").textContent="Storagennected";$("st").style.color="#888780";$("sd").textContent="Looking for your Mac on Wi-Fi…";aviso();pintarClawd();dAplicar();fAplicar();}
+function sinConexion(){C.ok=false;app.className="s-sl";$("st").textContent="Sin conexión";$("st").style.color="#888780";$("sd").textContent="buscando el Mac en la Wi-Fi…";aviso();pintarClawd();dAplicar();fAplicar();}
 
-/* Hablar to your Mac */
+/* Hablar con el Mac */
 function pedir(metodo,ruta,cuerpo,cb,espera){var x=new XMLHttpRequest();x.open(metodo,ruta,true);x.timeout=espera||8000;if(llave){x.setRequestHeader("X-Botonera",llave);}if(cuerpo){x.setRequestHeader("Content-Type","application/json");}x.onreadystatechange=function(){if(x.readyState!==4){return;}var j=null;try{j=JSON.parse(x.responseText);}catch(e){}cb(x.status,j);};x.send(cuerpo?JSON.stringify(cuerpo):null);return x;}
 function iniciar(){C.gen++;sondear(C.gen);pedirChispa();}
 /* Pedir el estado ya (cambió la pestaña o la sesión elegida), sin esperar la respuesta en curso */
@@ -640,7 +640,7 @@ function pedirCodigo(){llave="";try{localStorage.removeItem(TK);}catch(e){}C.gen
 function irCifrado(u){C.gen++;C.ok=false;if(u&&/^https:\/\//.test(u)){$("cifir").href=u;}$("par").className="";$("ajustes").className="";$("cif").className="on";}
 function pintarCodigo(){var s=$("pcod").children;for(var i=0;i<6;i++){s[i].textContent=C.cod.charAt(i)||"";s[i].style.background=i<C.cod.length?"#2c2c2e":"#1c1c1e";}}
 function nombreEquipo(){/* Desde iOS 26, Safari deja fijo «OS 18_x»: el iOS real viene en «Version/…» */var u=navigator.userAgent,m=u.match(/OS (\d+)_(\d+)(?:_(\d+))?/),v=u.match(/Version\/(\d+)\.(\d+)(?:\.(\d+))?/);if(v&&+v[1]>=26){m=v;}return "iPhone"+(m?" (iOS "+m[1]+"."+m[2]+(m[3]?"."+m[3]:"")+")":"");}
-function emparejar(){var cod=C.cod,qr=C.qr;C.qr=false;$("pmsg").style.color="#a1a1a6";$("pmsg").textContent=qr?"Pairing with the QR code…":"Checking…";pedir("POST","/api/emparejar",{codigo:cod,nombre:nombreEquipo()},function(st,j){if(st==200&&j&&j.ok&&j.token){llave=j.token;try{localStorage.setItem(TK,llave);}catch(e){}$("par").className="";$("ini").className="scr";C.v=0;C.i="";C.e=null;iniciar();toast("Done: this iPhone is paired to your Mac",2600);return;}if(st==403&&j&&j.error=="cifrado"){irCifrado(j.https);return;}C.cod="";pintarCodigo();$("pmsg").style.color="#F09595";var m=(j&&j.error)||"No pude hablar to your Mac. Revisa que estés en la misma Wi-Fi.";if(qr&&/^Ese código no es/.test(m)){m="El código del QR ya no sirve: escribe el que muestra ahora el Mac.";}$("pmsg").textContent=m;},8000);}
+function emparejar(){var cod=C.cod,qr=C.qr;C.qr=false;$("pmsg").style.color="#a1a1a6";$("pmsg").textContent=qr?"Emparejando con el código del QR…":"Comprobando…";pedir("POST","/api/emparejar",{codigo:cod,nombre:nombreEquipo()},function(st,j){if(st==200&&j&&j.ok&&j.token){llave=j.token;try{localStorage.setItem(TK,llave);}catch(e){}$("par").className="";$("ini").className="scr";C.v=0;C.i="";C.e=null;iniciar();toast("Listo: este iPhone quedó emparejado con el Mac",2600);return;}if(st==403&&j&&j.error=="cifrado"){irCifrado(j.https);return;}C.cod="";pintarCodigo();$("pmsg").style.color="#F09595";var m=(j&&j.error)||"No pude hablar con el Mac. Revisa que estés en la misma Wi-Fi.";if(qr&&/^Ese código no es/.test(m)){m="El código del QR ya no sirve: escribe el que muestra ahora el Mac.";}$("pmsg").textContent=m;},8000);}
 /* Llegó desde el QR del Mac (?c=123456, o #c= si no hay conexión cifrada). Desde el ícono de inicio se
    empareja solo; en Safari primero pide agregarlo a la pantalla de inicio, porque el ícono guarda su
    propia llave (no ve la de Safari) y abre esta misma dirección, con el código. */
@@ -681,12 +681,12 @@ if((r=t.closest(".tg"))){if(r.className.indexOf("off")>=0){toast("Primero selecc
 if((r=t.closest(".mt, .cbtn"))){accion({id:"contexto."+r.getAttribute("data-c"),app:a.id},"Listo");return;}
 var k=t.closest(".k");if(!k||k.className.indexOf("vacio")>=0){return;}var id=k.getAttribute("data-id"),lb=k.getAttribute("data-l");if(!id){return;}if(id.indexOf("sistema.")===0||id.indexOf("ventana.")===0){accion({id:id},lb);}else{accion({id:id,juego:a.juego,app:a.id},lb);}},false);
 $("tabs").addEventListener("click",function(e){var t=e.target.closest?e.target.closest(".tb"):null;if(!t){return;}var antes=C.t;C.t=t.getAttribute("data-t");if(C.t!=antes&&C.t=="cl"){C.clDesde=Date.now();}show();
-/* Avisarle al Mac en qué pestaña está (Shortcuts los revisa más seguido, Claude lee la conversación y Mac mide)
+/* Avisarle al Mac en qué pestaña está (Atajos los revisa más seguido, Claude lee la conversación y Mac mide)
    sin esperar la respuesta en curso */
 var vig={at:1,cl:1,mac:1};if(C.t!=antes&&(vig[C.t]||vig[antes])&&C.ok&&llave){resondear();}},false);
 $("salidas").addEventListener("click",function(e){var t=e.target;if(!t.closest){return;}if(t==$("salidas")||t.closest("#salc")){$("salidas").className="";return;}var r=t.closest(".so");if(!r){return;}$("salidas").className="";accion({id:"sistema.salida",valor:+r.getAttribute("data-o"),app:r.getAttribute("data-u")},r.getAttribute("data-n"));},false);
 
-/* Keep iPhone screen on while using your Mac. iOS 12 no deja que una página la mantenga
+/* Pantalla del iPhone encendida mientras usas el Mac. iOS 12 no deja que una página la mantenga
    encendida, salvo mientras reproduce un video con sonido. Este (4 s de negro, 64×64, con una pista
    de audio en silencio) va escondido en un rincón y corre solo mientras el Mac está en uso; si no,
    se pausa y el iPhone se apaga solo como siempre. Va sin «loop» (con «loop» iOS sí deja apagar la
@@ -704,13 +704,13 @@ function dPlay(){var r;try{r=D.v.play();}catch(x){dFallaDe(x);return;}if(r&&r.th
 function dPreparar(){if(D.listo||D.preparando||!D.on||!llave){return;}var v=dVideo(),r;D.falla="";D.preparando=true;try{r=v.play();}catch(x){D.preparando=false;dFallaDe(x);return;}if(r&&r.then){r.then(function(){D.preparando=false;D.listo=true;dAplicar();},function(x){D.preparando=false;dFallaDe(x);});}else{D.preparando=false;D.listo=true;dAplicar();}}
 function dQuiere(){return D.on&&!D.falla&&C.ok&&!!C.e&&C.e.mac.enUso!==false&&!document.hidden;}
 function dAplicar(){if(!D.v||!D.listo){return;}var q=dQuiere();if(q&&D.v.paused){dPlay();}else if(!q&&!D.v.paused){D.v.pause();}if(q!=D.activo){D.activo=q;dInformar(q?"activa":"libre",q?"":dPorque());}if($("ajustes").className=="open"){dInfo();}}
-function dPorque(){if(!D.on){return "apagado en los ajustes del panel";}if(!C.ok){return "sin conexión to your Mac";}if(document.hidden){return "panel cerrado";}return "Mac sin uso";}
+function dPorque(){if(!D.on){return "apagado en los ajustes del panel";}if(!C.ok){return "sin conexión con el Mac";}if(document.hidden){return "panel cerrado";}return "Mac sin uso";}
 function dFalla(m){D.falla=m;D.listo=false;D.activo=false;if(D.v&&!D.v.paused){try{D.v.pause();}catch(x){}}dInformar("falla",m);if($("ajustes").className=="open"){dInfo();}}
 function dInformar(e,d){var k=e+"|"+d;if(k==D.rep||!llave){return;}D.rep=k;pedir("POST","/api/pantalla",{e:e,d:d},function(){},5000);}
-function dInfo(){var t;if(!D.on){t=D.falla?"No funcionó en este iPhone ("+D.falla+"), así que quedó apagado.":"Apagado: el iPhone se apaga solo, como siempre.";}else if(D.falla){t="No funcionó ("+D.falla+"). Toca la pantalla para intentarlo de nuevo.";}else if(!D.listo){t="Toca cualquier parte del panel para activarlo.";}else if(D.activo){t="Ahora la pantalla se mantiene encendida.";}else if(C.ok&&C.e&&C.e.mac.enUso===false){t="El Mac está bloqueado o con la pantalla apagada: el iPhone se apagará solo.";}else{t="Se activa cuando haya conexión to your Mac.";}$("dinfo").textContent=t;}
+function dInfo(){var t;if(!D.on){t=D.falla?"No funcionó en este iPhone ("+D.falla+"), así que quedó apagado.":"Apagado: el iPhone se apaga solo, como siempre.";}else if(D.falla){t="No funcionó ("+D.falla+"). Toca la pantalla para intentarlo de nuevo.";}else if(!D.listo){t="Toca cualquier parte del panel para activarlo.";}else if(D.activo){t="Ahora la pantalla se mantiene encendida.";}else if(C.ok&&C.e&&C.e.mac.enUso===false){t="El Mac está bloqueado o con la pantalla apagada: el iPhone se apagará solo.";}else{t="Se activa cuando haya conexión con el Mac.";}$("dinfo").textContent=t;}
 function dCambiar(on){D.on=on;D.falla="";try{localStorage.setItem(DK,on?"1":"0");}catch(x){}pick("data-p",on?"1":"0");if(on&&!D.listo){dPreparar();}else{dAplicar();}dInfo();}
 document.addEventListener("touchend",dPreparar,true);document.addEventListener("click",dPreparar,true);
-/* Unlock your Mac with Face ID: una llave de acceso (WebAuthn) por iPhone. El Mac guarda solo la clave pública; to your Mac bloqueado,
+/* Desbloquear el Mac con Face ID: una llave de acceso (WebAuthn) por iPhone. El Mac guarda solo la clave pública; con el Mac bloqueado,
    el panel pide un desafío, el iPhone lo firma con Face ID y el Mac lo comprueba antes de escribir la contraseña. Safari pide que Face ID
    empiece con el toque mismo: por eso el desafío (y las opciones del alta) se piden antes, apenas aparece el botón. */
 var FK="botonera.faceid";
@@ -746,7 +746,7 @@ var p;try{p=navigator.credentials.get({publicKey:pk});}catch(x){F.env=false;fFal
 p.then(function(c){var a=c.response,id=b64u(c.rawId);pedir("POST","/api/desbloqueo",{id:id,cliente:b64u(a.clientDataJSON),autenticador:b64u(a.authenticatorData),firma:b64u(a.signature)},function(st,j){F.env=false;
 if(st==200&&j&&j.ok){fGuardar(id);F.hasta=Date.now()+10000;setTimeout(fAplicar,10100);toast(j.mensaje||"Desbloqueando el Mac…",2500);}else{toast((j&&j.error)||"No llegó al Mac. Revisa la Wi-Fi.",0,true);}fAplicar();},15000);},function(x){F.env=false;fFalla(x,"desbloquear");});}
 function fActivar(){var m=fMac();if(!fPuede()){toast(window.PublicKeyCredential?"Funciona solo con la conexión cifrada.":"Este iPhone no puede: necesita iOS 14 o más nuevo, con Face ID o Touch ID.",5000,true);return;}
-if(!m){toast("Storagennected to your Mac.",0,true);return;}if(fMia()){toast("Este iPhone ya tiene su llave.");return;}
+if(!m){toast("Sin conexión con el Mac.",0,true);return;}if(fMia()){toast("Este iPhone ya tiene su llave.");return;}
 if(!m.altaFaceID){toast("Primero, en el Mac: abre Escudero desde Spotlight y toca «Activar…» en «Desbloquear el Mac».",6000,true);return;}
 var a=F.alta;if(!a||Date.now()-a.t>240000){F.alta=null;toast(F.err||"Un momento: preparando…",0,!!F.err);F.altaF=0;fAlta();return;}F.alta=null;
 var o=a.o,pk={challenge:deB64u(o.reto),rp:{id:o.rp.id,name:o.rp.name},user:{id:deB64u(o.usuario.id),name:o.usuario.nombre,displayName:o.usuario.visible},pubKeyCredParams:[{type:"public-key",alg:-7}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred",requireResidentKey:false},attestation:"none",timeout:120000,excludeCredentials:[]};
@@ -754,14 +754,14 @@ for(var i=0;i<(o.excluir||[]).length;i++){pk.excludeCredentials.push({type:"publ
 var p;try{p=navigator.credentials.create({publicKey:pk});}catch(x){fFalla(x,"alta");return;}
 p.then(function(c){var id=b64u(c.rawId),r=c.response;pedir("POST","/api/desbloqueo/alta",{id:id,cliente:b64u(r.clientDataJSON),atestacion:b64u(r.attestationObject),nombre:nombreEquipo()},function(st,j){if(st==200&&j&&j.ok){fGuardar(id);toast(j.mensaje||"Listo",3500);}else{toast((j&&j.error)||"No llegó al Mac. Revisa la Wi-Fi.",0,true);}fAplicar();},15000);},
 function(x){if(x&&x.name=="InvalidStateError"){pedir("POST","/api/desbloqueo/alta",{ya:true},function(st,j){fGuardar("*");toast((j&&j.mensaje)||"Este iPhone ya tenía su llave: listo.",3500);fAplicar();},8000);return;}fFalla(x,"alta");});}
-function fInfo(){var m=fMac(),t,b=true,on=false;if(!window.PublicKeyCredential){t="Este iPhone no puede: necesita iOS 14 o más nuevo, con Face ID o Touch ID.";b=false;}else if(location.protocol!="https:"){t="Funciona solo con la conexión cifrada.";b=false;}else if(!m){t="Storagennected to your Mac.";b=false;}
-else if(fMia()){b=false;t=m.desbloqueo=="listo"?"Activo en este iPhone: to your Mac bloqueado, toca «Desbloquear el Mac» (abajo).":(m.desbloqueo=="revisar"?"Paused: en el Mac falta algo. Abre Escudero y revisa «Desbloquear el Mac».":"Apagado en el Mac.");}
+function fInfo(){var m=fMac(),t,b=true,on=false;if(!window.PublicKeyCredential){t="Este iPhone no puede: necesita iOS 14 o más nuevo, con Face ID o Touch ID.";b=false;}else if(location.protocol!="https:"){t="Funciona solo con la conexión cifrada.";b=false;}else if(!m){t="Sin conexión con el Mac.";b=false;}
+else if(fMia()){b=false;t=m.desbloqueo=="listo"?"Activo en este iPhone: con el Mac bloqueado, toca «Desbloquear el Mac» (abajo).":(m.desbloqueo=="revisar"?"En pausa: en el Mac falta algo. Abre Escudero y revisa «Desbloquear el Mac».":"Apagado en el Mac.");}
 else if(m.altaFaceID){t="El Mac está esperando: toca Activar y confirma con Face ID.";on=true;}else{t="Primero, en el Mac: abre Escudero desde Spotlight y toca «Activar…» en «Desbloquear el Mac». Después, Activar aquí.";}
 $("finfo").textContent=t;var v=$("factivar");v.style.display=b?"flex":"none";v.className="db"+(on?" on":"");}
 $("fid").addEventListener("click",function(){if(F.modo=="alta"){fActivar();}else if(F.modo){fDesbloquear();}},false);
-/* Settings (tocar la chispa) */
+/* Ajustes (tocar la chispa) */
 function pick(a,val){var b=document.querySelectorAll(".db["+a+"]");for(var i=0;i<b.length;i++){b[i].className="db"+(b[i].getAttribute(a)==val?" on":"");}}
-$("who").addEventListener("click",function(){pick("data-r",String(C.r));pick("data-a",C.clawdOn?"1":"0");pick("data-p",D.on?"1":"0");dInfo();var seg=location.protocol=="https:";$("ainfo").textContent=((C.e&&C.ok)?"Conectado a "+C.e.mac.nombre:"Storagennected to your Mac")+(seg?" · conexión cifrada":" · conexión sin cifrar");$("cifrar").style.display=seg?"none":"flex";fInfo();$("ajustes").className="open";},false);
+$("who").addEventListener("click",function(){pick("data-r",String(C.r));pick("data-a",C.clawdOn?"1":"0");pick("data-p",D.on?"1":"0");dInfo();var seg=location.protocol=="https:";$("ainfo").textContent=((C.e&&C.ok)?"Conectado a "+C.e.mac.nombre:"Sin conexión con el Mac")+(seg?" · conexión cifrada":" · conexión sin cifrar");$("cifrar").style.display=seg?"none":"flex";fInfo();$("ajustes").className="open";},false);
 $("ajustes").addEventListener("click",function(e){if(e.target==$("ajustes")){$("ajustes").className="";return;}var b=e.target.closest?e.target.closest(".db"):null;if(!b){return;}if(b.id=="cerrar"){$("ajustes").className="";return;}if(b.id=="olvidar"){$("ajustes").className="";pedirCodigo();return;}if(b.id=="recargar"){location.reload();return;}if(b.id=="factivar"){fActivar();return;}var cp=b.getAttribute("data-p");if(cp){dCambiar(cp=="1");return;}var ca=b.getAttribute("data-a");if(ca){C.clawdOn=ca=="1";try{localStorage.setItem(AK,ca);}catch(x){}pick("data-a",ca);pintarClawd();return;}var r=b.getAttribute("data-r");if(r){C.r=+r;try{localStorage.setItem(NF,r);}catch(x){}pick("data-r",r);C.t="app";show();}},false);
 
 /* Reloj, posición de la canción, y volver a conectar al despertar el iPhone */
