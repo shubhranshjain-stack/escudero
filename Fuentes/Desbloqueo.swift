@@ -78,16 +78,16 @@ final class Desbloqueo {
     var aviso: String {
         guard activo else { return "" }
         if !prueba && !AXIsProcessTrusted() {
-            return "Necesita el permiso de Accesibilidad (más arriba) para escribir la contraseña."
+            return "Accessibility permission is required to type your password."
         }
         candado.lock()
         defer { candado.unlock() }
         if llaveroPide {
-            return "Se actualizó Escudero: vuelve a guardar la contraseña para seguir usándolo."
+            return "Escudero was updated. Save your password again to continue using Face ID unlock."
         }
         if fallos >= Desbloqueo.maxFallos {
             return "En pausa: \(Desbloqueo.maxFallos) intentos seguidos no desbloquearon el Mac "
-                + "(¿cambiaste la contraseña?). Vuelve a guardarla para reanudar."
+                + "(Did you change your password?). Save it again to resume."
         }
         return ""
     }
@@ -97,7 +97,7 @@ final class Desbloqueo {
     /// Comprueba que sea la contraseña de tu sesión y la guarda en el llavero.
     /// Devuelve el problema para mostrar, o nil si quedó guardada.
     func activar(con clave: String) -> String? {
-        guard !clave.isEmpty else { return "No escribiste la contraseña." }
+        guard !clave.isEmpty else { return "You didn't enter a password." }
         if prueba {
             candado.lock()
             clavePrueba = Data(clave.utf8)
@@ -107,8 +107,8 @@ final class Desbloqueo {
         }
         switch Desbloqueo.comprobar(clave) {
         case .correcta: break
-        case .incorrecta: return "Esa no es la contraseña de tu sesión en este Mac."
-        case .noSe(let motivo): return "No pude comprobar la contraseña (\(motivo))."
+        case .incorrecta: return "That's not the login password for this Mac."
+        case .noSe(let motivo): return "Couldn't verify the password (\(motivo))."
         }
         SecItemDelete(consulta as CFDictionary)
         var q = consulta
@@ -169,14 +169,14 @@ final class Desbloqueo {
     /// eso no importa: el iPhone lo prepara antes de que lo toques).
     func problema(alPedir: Bool = true) -> (texto: String, estado: Int)? {
         guard activo else {
-            return ("El desbloqueo con Face ID está apagado: se activa en Escudero, en el Mac.", 403)
+            return ("Face ID unlock is turned off. Enable it in Escudero on your Mac.", 403)
         }
         guard prueba || AXIsProcessTrusted() else { return ("Falta el permiso de Accesibilidad en el Mac.", 409) }
-        guard estaBloqueado() else { return ("El Mac no está bloqueado.", 409) }
+        guard estaBloqueado() else { return ("Your Mac isn't locked.", 409) }
         candado.lock()
         defer { candado.unlock() }
         if llaveroPide {
-            return ("Se actualizó Escudero: en el Mac, vuelve a guardar la contraseña (opciones › Desbloquear el Mac).", 409)
+            return ("Escudero was updated. On your Mac, save your password again (Options › Unlock your Mac).", 409)
         }
         if fallos >= Desbloqueo.maxFallos {
             return ("Desbloqueo en pausa: \(Desbloqueo.maxFallos) intentos seguidos no funcionaron. Revisa Escudero en el Mac.", 409)
