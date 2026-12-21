@@ -13,7 +13,7 @@
 <title>Escudero</title>
 <script>
 // Si algo falla en Safari 12, se ve en pantalla y el Mac lo anota en su registro.
-window.onerror=function(m,s,l,c){try{var t=String(m)+" (línea "+l+":"+c+")";var x=new XMLHttpRequest();x.open("POST","/api/error",true);x.setRequestHeader("Content-Type","application/json");x.send(JSON.stringify({m:t,ua:navigator.userAgent}));var d=document.getElementById("err");if(!d){d=document.createElement("div");d.id="err";(document.body||document.documentElement).appendChild(d);}d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#7a1f1f;color:#fff;font:14px -apple-system,sans-serif;padding:10px 12px;border-radius:10px";d.textContent="Panel error: "+t;}catch(e){}};
+window.onerror=function(m,s,l,c){try{var t=String(m)+" (line "+l+":"+c+")";var x=new XMLHttpRequest();x.open("POST","/api/error",true);x.setRequestHeader("Content-Type","application/json");x.send(JSON.stringify({m:t,ua:navigator.userAgent}));var d=document.getElementById("err");if(!d){d=document.createElement("div");d.id="err";(document.body||document.documentElement).appendChild(d);}d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#7a1f1f;color:#fff;font:14px -apple-system,sans-serif;padding:10px 12px;border-radius:10px";d.textContent="Panel error: "+t;}catch(e){}};
 </script>
 <style>
 html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden}
@@ -658,7 +658,7 @@ function setM(x){var s=$("ms"),m=C.e&&C.e.app.musica;if(!s||!m||!m.duracion){ret
 function bordeScroll(s){if(s.scrollHeight<=s.clientHeight){return;}if(s.scrollTop<=0){s.scrollTop=1;}else if(s.scrollTop+s.clientHeight>=s.scrollHeight){s.scrollTop=s.scrollHeight-s.clientHeight-1;}}
 function down(e){if(e.type=="touchstart"){lastTouch=Date.now();}else if(Date.now()-lastTouch<800){return;}var t=e.target;if(!t.closest){return;}var s=t.closest(".scr");if(s){bordeScroll(s);}if(t.closest("#sl")){C.drag="vol";setV(px(e));return;}if(t.closest("#ms")){C.drag="mus";setM(px(e));return;}var k=t.closest(".k, .pb, .tr, .tg, .mt, .cbtn, .sr, .cta, .cvb, .dk, .so");if(k&&k.className.indexOf("vacio")<0&&k.className.indexOf("off")<0){k.classList.add("dn");}}
 function up(e){if(e.type=="mouseup"&&Date.now()-lastTouch<800){return;}var d=document.querySelectorAll(".dn");for(var i=0;i<d.length;i++){d[i].classList.remove("dn");}
-if(C.drag=="vol"){C.drag=false;clearTimeout(volT);volT=0;accion({id:"sistema.volumen",valor:C.vol/100},null);toast("Volumen "+C.vol+" %");}
+if(C.drag=="vol"){C.drag=false;clearTimeout(volT);volT=0;accion({id:"sistema.volumen",valor:C.vol/100},null);toast("Volume "+C.vol+" %");}
 else if(C.drag=="mus"){C.drag=false;if(C.e){accion({id:"contexto.posicion",app:C.e.app.id,valor:Math.round(C.mpos*10)/10},"Done");}}
 if(C.pend){C.pend=false;if(C.t=="app"&&$("cx")){rCtx();}}}
 function move(e){if(e.type=="mousemove"&&Date.now()-lastTouch<800){return;}if(C.drag=="vol"){setV(px(e));}else if(C.drag=="mus"){setM(px(e));}}
@@ -675,9 +675,9 @@ if((r=t.closest(".at"))){accion({id:"atajo.correr",app:r.getAttribute("data-a")}
 if(t.closest("#sal")){abrirSalidas();return;}
 if((r=t.closest(".dk"))){accion({id:"dock.abrir",app:r.getAttribute("data-b"),valor:+r.getAttribute("data-p")},r.getAttribute("data-n"));return;}
 if((r=t.closest(".sr"))){var sk=r.getAttribute("data-k");if(!sk){toast("There is no conversation to show for this session.",2200);return;}if(sk!=claveMostrada(C.e.claude)){C.ses=sk;C.selT=Date.now();rCl();resondear();setTimeout(function(){if(C.t=="cl"&&C.e){rCl();}},6100);}return;}
-if((r=t.closest(".cvb, .cta"))){var sid=r.getAttribute("data-s");if(!sid){toast("This session cannot be opened from here.",2200);return;}accion({id:r.getAttribute("data-a")||"claude.abrir",sesion:sid},"Abriendo en el Mac");return;}
-if((r=t.closest(".tr"))){var todas=pg.querySelectorAll(".tr");for(var i=0;i<todas.length;i++){todas[i].classList.remove("on");}r.classList.add("on");accion({id:"contexto.pestana",app:a.id,valor:+r.getAttribute("data-i")},"Listo");return;}
-if((r=t.closest(".tg"))){if(r.className.indexOf("off")>=0){toast("Primero selecciona algo en el Finder",2000);return;}accion({id:"contexto.etiqueta",app:a.id,valor:+r.getAttribute("data-n")},"Listo");return;}
+if((r=t.closest(".cvb, .cta"))){var sid=r.getAttribute("data-s");if(!sid){toast("This session cannot be opened from here.",2200);return;}accion({id:r.getAttribute("data-a")||"claude.abrir",sesion:sid},"Opening on your Mac");return;}
+if((r=t.closest(".tr"))){var todas=pg.querySelectorAll(".tr");for(var i=0;i<todas.length;i++){todas[i].classList.remove("on");}r.classList.add("on");accion({id:"contexto.pestana",app:a.id,valor:+r.getAttribute("data-i")},"Done");return;}
+if((r=t.closest(".tg"))){if(r.className.indexOf("off")>=0){toast("Select something in Finder first",2000);return;}accion({id:"contexto.etiqueta",app:a.id,valor:+r.getAttribute("data-n")},"Listo");return;}
 if((r=t.closest(".mt, .cbtn"))){accion({id:"contexto."+r.getAttribute("data-c"),app:a.id},"Listo");return;}
 var k=t.closest(".k");if(!k||k.className.indexOf("vacio")>=0){return;}var id=k.getAttribute("data-id"),lb=k.getAttribute("data-l");if(!id){return;}if(id.indexOf("sistema.")===0||id.indexOf("ventana.")===0){accion({id:id},lb);}else{accion({id:id,juego:a.juego,app:a.id},lb);}},false);
 $("tabs").addEventListener("click",function(e){var t=e.target.closest?e.target.closest(".tb"):null;if(!t){return;}var antes=C.t;C.t=t.getAttribute("data-t");if(C.t!=antes&&C.t=="cl"){C.clDesde=Date.now();}show();
@@ -739,7 +739,7 @@ function fFalla(x,que){var n=(x&&x.name)||"Error",t;if(n=="NotAllowedError"){t=q
 toast(t,5000,true);pedir("POST","/api/error",{m:"Face ID ("+que+"): "+n+": "+String((x&&x.message)||"").slice(0,200),ua:navigator.userAgent},function(){},5000);fAplicar();}
 /* El toque llama a Face ID enseguida (sin esperar al Mac): si el desafío no está listo, avisa y lo pide */
 function fDesbloquear(){if(F.modo=="rev"){toast("Face ID unlock is paused because something is missing on your Mac. Unlock with your password and check Escudero › “Unlock your Mac”.",6000,true);return;}
-if(F.env||Date.now()<F.hasta){return;}var r=F.reto;if(!r||Date.now()-r.t>240000){F.reto=null;toast(F.err||"Un momento: preparando el pedido al Mac…",0,!!F.err);F.retoF=0;fReto();return;}
+if(F.env||Date.now()<F.hasta){return;}var r=F.reto;if(!r||Date.now()-r.t>240000){F.reto=null;toast(F.err||"One moment: preparing the request to your Mac…",0,!!F.err);F.retoF=0;fReto();return;}
 F.reto=null;F.env=true;fPintar();var pk={challenge:deB64u(r.reto),rpId:r.rpId,allowCredentials:[],userVerification:"required",timeout:60000};
 for(var i=0;i<r.llaves.length;i++){pk.allowCredentials.push({type:"public-key",id:deB64u(r.llaves[i]),transports:["internal"]});}
 var p;try{p=navigator.credentials.get({publicKey:pk});}catch(x){F.env=false;fFalla(x,"desbloquear");return;}
@@ -761,7 +761,7 @@ $("finfo").textContent=t;var v=$("factivar");v.style.display=b?"flex":"none";v.c
 $("fid").addEventListener("click",function(){if(F.modo=="high"){fEnable();}else if(F.modo){fDesbloquear();}},false);
 /* Ajustes (tocar la chispa) */
 function pick(a,val){var b=document.querySelectorAll(".db["+a+"]");for(var i=0;i<b.length;i++){b[i].className="db"+(b[i].getAttribute(a)==val?" on":"");}}
-$("who").addEventListener("click",function(){pick("data-r",String(C.r));pick("data-a",C.clawdOn?"1":"0");pick("data-p",D.on?"1":"0");dInfo();var seg=location.protocol=="https:";$("ainfo").textContent=((C.e&&C.ok)?"Conectado a "+C.e.mac.nombre:"Disconnected from your Mac")+(seg?" · conexión cifrada":" · conexión sin cifrar");$("cifrar").style.display=seg?"none":"flex";fInfo();$("ajustes").className="open";},false);
+$("who").addEventListener("click",function(){pick("data-r",String(C.r));pick("data-a",C.clawdOn?"1":"0");pick("data-p",D.on?"1":"0");dInfo();var seg=location.protocol=="https:";$("ainfo").textContent=((C.e&&C.ok)?"Connected to "+C.e.mac.nombre:"Disconnected from your Mac")+(seg?" · encrypted connection":" · unencrypted connection");$("cifrar").style.display=seg?"none":"flex";fInfo();$("ajustes").className="open";},false);
 $("ajustes").addEventListener("click",function(e){if(e.target==$("ajustes")){$("ajustes").className="";return;}var b=e.target.closest?e.target.closest(".db"):null;if(!b){return;}if(b.id=="cerrar"){$("ajustes").className="";return;}if(b.id=="olvidar"){$("ajustes").className="";pedirCodigo();return;}if(b.id=="recargar"){location.reload();return;}if(b.id=="factivar"){fEnable();return;}var cp=b.getAttribute("data-p");if(cp){dCambiar(cp=="1");return;}var ca=b.getAttribute("data-a");if(ca){C.clawdOn=ca=="1";try{localStorage.setItem(AK,ca);}catch(x){}pick("data-a",ca);pintarClawd();return;}var r=b.getAttribute("data-r");if(r){C.r=+r;try{localStorage.setItem(NF,r);}catch(x){}pick("data-r",r);C.t="app";show();}},false);
 
 /* Reloj, posición de la canción, y volver a conectar al despertar el iPhone */
