@@ -193,7 +193,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
             case (false, true):
                 return ("exclamationmark.triangle.fill", .systemRed,
                         "Your iPhone is using the encrypted connection, but it couldn't be opened"
-                        + (c.error.isEmpty ? "" : " (\(c.error))") + ". Sal de Escudero y vuelve a abrirlo.")
+                        + (c.error.isEmpty ? "" : " (\(c.error))") + ". Quit Escudero and open it again.")
             case (false, false):
                 return c.error.isEmpty
                     ? ("hourglass", .secondaryLabelColor, "Preparing certificate…")
@@ -207,7 +207,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         huella.isHidden = c.huella.isEmpty
         huellaNota.isHidden = c.huella.isEmpty
         emparejados.stringValue = n == 0 ? "No iPhones paired"
-                                         : n == 1 ? "1 iPhone paired" : "\(n) iPhones emparejados"
+                                         : n == 1 ? "1 iPhone paired" : "\(n) iPhones paired"
         olvidar.isHidden = n == 0
         permisoIcono.image = NSImage(systemSymbolName: accesibilidad ? "checkmark.circle.fill"
                                                                      : "exclamationmark.triangle.fill",
@@ -250,7 +250,7 @@ final class VentanaOpciones: NSObject, NSWindowDelegate {
         desbGuardar.isHidden = !(d.activo && d.hayQueGuardar)
         desbActivar.isHidden = d.activo
         desbAgregar.isHidden = !d.activo || d.esperando
-        desbAgregar.title = d.iphones.isEmpty ? "Add an iPhone…" : "Agregar otro iPhone…"
+        desbAgregar.title = d.iphones.isEmpty ? "Add an iPhone…" : "Add another iPhone…"
         desbEsperar.isHidden = !(d.activo && d.esperando)
         desbApagar.isHidden = !d.activo
     }
