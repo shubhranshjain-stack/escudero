@@ -171,7 +171,7 @@ final class Desbloqueo {
         guard activo else {
             return ("Face ID unlock is turned off. Enable it in Escudero on your Mac.", 403)
         }
-        guard prueba || AXIsProcessTrusted() else { return ("Falta el permiso de Accesibilidad en el Mac.", 409) }
+        guard prueba || AXIsProcessTrusted() else { return ("Accessibility permission is missing on your Mac.", 409) }
         guard estaBloqueado() else { return ("Your Mac isn't locked.", 409) }
         candado.lock()
         defer { candado.unlock() }
