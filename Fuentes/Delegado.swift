@@ -101,8 +101,8 @@ final class Delegado: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Registro.anotar("No pude abrir el servidor: \(error)")
             if opciones.prueba { exit(1) }
             let alerta = NSAlert()
-            alerta.messageText = "Escudero no pudo abrir el puerto \(opciones.puerto)"
-            alerta.informativeText = "\(error). Cierra el programa que lo está usando y vuelve a abrir Escudero."
+            alerta.messageText = "Escudero couldn't open port \(opciones.puerto)"
+            alerta.informativeText = "\(error). Close the program using this port, then reopen Escudero."
             NSApp.activate()
             alerta.runModal()
             NSApp.terminate(nil)
