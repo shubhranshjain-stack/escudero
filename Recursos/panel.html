@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <!-- Pantalla completa: con «black» iOS 26 dejaba 47 pt vacíos arriba en horizontal. Ahora el panel
@@ -252,6 +252,88 @@ a.db{text-decoration:none;color:#f2f2f7}
 @media (max-height:340px){.chg{width:64px;height:64px}.chg .ch{width:50px;height:50px}.ai{width:38px;height:38px;flex-basis:38px}.mart{width:52px;height:52px;flex-basis:52px}.msl{flex-basis:34px;height:34px}.tg{width:34px;height:34px;border-radius:17px}.k svg{width:26px;height:26px;margin-bottom:4px}}
 /* iPhone angosto (SE, 6, 7, 8, mini): pestañas más apretadas para que quepa el estado de Claude */
 @media (max-width:720px){#tabs{margin:0 6px 0 4px}.tb{padding:0 8px;font-size:14px;margin-left:2px}#tapp{max-width:84px!important}}
+
+/* English fork: premium dark visual system. Layout and action IDs remain unchanged. */
+:root{
+  color-scheme:dark;
+  --bg:#090b0e;--surface:#12161b;--surface-2:#191f26;--surface-3:#222a33;
+  --line:rgba(206,220,232,.09);--text:#f2f5f7;--muted:#929eaa;
+  --accent:#79d6bd;--accent-strong:#43b99a;--warning:#e9b66d;
+}
+html,body{background:var(--bg);color:var(--text)}
+#app{padding:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:9px}
+.band{background:linear-gradient(145deg,#171d24,#11161c);border:1px solid var(--line);border-radius:17px;min-height:54px;height:54px;box-shadow:0 8px 24px rgba(0,0,0,.2);margin:0;padding:0 12px}
+#tabs{gap:3px;align-items:center;margin:0 8px}
+.tb{height:38px;padding:0 12px;margin:0;border-radius:10px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.01em;transition:background .15s ease,color .15s ease}
+.tb.on{background:#29343c;color:#f5faf8;box-shadow:inset 0 0 0 1px rgba(121,214,189,.12)}
+#st{color:var(--text)!important;font-weight:650!important}
+#sd{color:var(--muted)!important}
+#clk{color:#edf3f5;font-variant-numeric:tabular-nums}
+#ses{color:var(--muted)!important}
+#pg{min-height:0}
+.grid{gap:10px}
+.k{background:linear-gradient(150deg,#1b2229,#151b21);border:1px solid var(--line);border-radius:17px;color:var(--text);font-size:14px;font-weight:560;letter-spacing:.005em;box-shadow:0 5px 16px rgba(0,0,0,.13);transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.k svg{color:#a9b8c2}
+.k.dn{background:#29343b;transform:scale(.975)}
+.k.on{background:#15382f;border-color:rgba(121,214,189,.35);color:#dffaf1}
+.k.on svg{color:var(--accent)}
+.k.vacio{background:transparent;border-color:transparent;box-shadow:none}
+.cx,.cv,.mst,.dk,.sr{background:var(--surface);border:1px solid var(--line);border-radius:17px}
+.ai,.dki,.mart{background-color:var(--surface-3)}
+.ctt,.ctt strong,.trt,.srn{color:var(--text)}
+.cst,.trs,.srs,.srt,.mfs,.mfe,.mfs,.fk{color:var(--muted)}
+.ctit{color:#edf2f4}
+.cvac,.cmsg{color:#aab5be}
+.cbtn{background:var(--accent-strong);color:#07120f;border-radius:12px;font-weight:700}
+.cbtn.dn{background:#318c75}
+.tr{background:var(--surface-2);border:1px solid transparent}
+.tr.on{background:#17372f;border-color:rgba(121,214,189,.22)}
+.tr.dn{background:var(--surface-3)}
+.sr{background:var(--surface);border-color:var(--line)}
+.sr.sel{background:#172a26;box-shadow:inset 0 0 0 1px var(--accent-strong)}
+.cv{background:var(--surface)}
+.cvh,.cvu{border-color:var(--line)}
+.cvb{background:var(--surface-3);color:var(--text)}
+.cvb.te{background:var(--accent);color:#07120f}
+.m{background:#222b33;color:#f0f4f6}
+.mr.tu .m{background:#174b3e;color:#f3fffb}
+.mr.pr .m{background:#44331d;color:#ffdfa9}
+.mst{background:linear-gradient(155deg,#151c22,#10151a)}
+.mf svg{color:#93a2ad}
+.mfb{background:#2b343c}
+.mfb div{background:var(--accent-strong)}
+.mvg .k{background:var(--surface-2)}
+.dk{background:var(--surface);border-color:var(--line)}
+.dk.on{background:#17372f;border-color:rgba(121,214,189,.3)}
+.dk.dn{background:var(--surface-3)}
+.dki{background-color:#26313a}
+.dkv{background:var(--surface);color:var(--muted)}
+#aviso{background:#392b18;color:#f2c783;border:1px solid rgba(233,182,109,.18);border-radius:12px;padding:8px 12px}
+#salidas,#ajustes{background:rgba(4,7,10,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dp{width:780px;padding:18px 0}
+.dt{color:var(--text);letter-spacing:-.02em}
+.so,.db{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:12px}
+.so.on,.db.on{background:#173b32;border-color:rgba(121,214,189,.25);color:#dffaf1}
+.db.dn,.so.dn{background:var(--surface-3)}
+.tg.sel{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+#toast{background:#e9f4f0;color:#101a17;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 36px rgba(0,0,0,.4)}
+#fid{background:var(--accent-strong);color:#07120f;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#fid.gr{background:#35414a;color:var(--text)}
+#fid.es{opacity:.62}
+a.db{color:var(--text)}
+@media (hover:hover){
+  .k:not(.vacio):hover,.dk:hover{border-color:rgba(121,214,189,.24);background:#202a31}
+  .tb:hover{color:var(--text)}
+}
+@media (max-width:720px){
+  #tabs{gap:1px;margin:0 5px}
+  .tb{padding:0 8px;font-size:12px}
+  .band{padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
