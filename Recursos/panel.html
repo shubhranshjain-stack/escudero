@@ -737,7 +737,7 @@ if(m.bateria!=null){var b=m.bateria,cb=b<=10?"#E24B4A":(b<=20?"#EF9F27":"#5DCAA5
 var cc=nivel(m.cpu||0,60,85);h+=filaMac("cpu","Processor",m.cpu==null?"—":m.cpu+" %","",m.cpu||0,cc,(m.cpu||0)>=85);
 var cm=m.presion=="critica"?"#E24B4A":(m.presion=="alta"?"#EF9F27":"#5DCAA5");h+=filaMac("mem","Memory",m.memoria+" %",gb(m.memoriaUsada)+" of "+gb(m.memoriaTotal)+" GB"+(m.presion!="normal"?" · pressure "+(m.presion=="alta"?"high":"critical"):""),m.memoria,cm,m.presion!="normal");
 h+=filaMac("red","Network","↓ "+velocidad(m.bajada),"↑ "+velocidad(m.subida),null,"",false);
-var usado=m.discoTotal>0?100*(1-m.discoLibre/m.discoTotal):0,cd=m.discoLibre<10?"#E24B4A":(m.discoLibre<30?"#EF9F27":"#5DCAA5");h+=filaMac("disco","Storage",gb(m.discoLibre)+" GB free","de "+gb(m.discoTotal)+" GB",usado,cd,m.discoLibre<30);
+var usado=m.discoTotal>0?100*(1-m.discoLibre/m.discoTotal):0,cd=m.discoLibre<10?"#E24B4A":(m.discoLibre<30?"#EF9F27":"#5DCAA5");h+=filaMac("disco","Storage",gb(m.discoLibre)+" GB free","of "+gb(m.discoTotal)+" GB",usado,cd,m.discoLibre<30);
 var TT={normal:["Normal",""],tibio:["Warm","#EF9F27"],alto:["High","#E24B4A"],critico:["Critical","#E24B4A"]},tt=TT[m.temperatura]||TT.normal;h+=filaMac("temp","Temperature",tt[0],"Uptime "+encendido(m.encendido||0),null,tt[1],!!tt[1]);
 d.innerHTML=h;}
 function rMac(){var h="";for(var i=0;i<VEN.length;i++){h+=key("v_"+VEN[i][0],VEN[i][1],"ventana."+VEN[i][0]);}pg.className="";pg.innerHTML='<div class="mst" id="mst"></div><div class="mvg">'+grid(3,h,4)+'</div>';C.firmaMd="";pintarMedidas();}
@@ -891,9 +891,9 @@ for(var i=0;i<(o.excluir||[]).length;i++){pk.excludeCredentials.push({type:"publ
 var p;try{p=navigator.credentials.create({publicKey:pk});}catch(x){fFalla(x,"high");return;}
 p.then(function(c){var id=b64u(c.rawId),r=c.response;pedir("POST","/api/desbloqueo/alta",{id:id,cliente:b64u(r.clientDataJSON),atestacion:b64u(r.attestationObject),nombre:nombreEquipo()},function(st,j){if(st==200&&j&&j.ok){fGuardar(id);toast(j.mensaje||"Listo",3500);}else{toast((j&&j.error)||"Could not reach your Mac. Check your Wi-Fi connection.",0,true);}fAplicar();},15000);},
 function(x){if(x&&x.name=="InvalidStateError"){pedir("POST","/api/desbloqueo/alta",{ya:true},function(st,j){fGuardar("*");toast((j&&j.mensaje)||"This iPhone already had its access key. Done.",3500);fAplicar();},8000);return;}fFalla(x,"high");});}
-function fInfo(){var m=fMac(),t,b=true,on=false;if(!window.PublicKeyCredential){t="This iPhone is not supported. It needs iOS 14 or later with Face ID or Touch ID.";b=false;}else if(location.protocol!="https:"){t="This feature requires the encrypted connection.";b=false;}else if(!m){t="Sin conexión to your Mac.";b=false;}
-else if(fMia()){b=false;t=m.desbloqueo=="listo"?"Enabled on this iPhone: when your Mac is locked, tap “Unlock Mac” at the bottom.":(m.desbloqueo=="revisar"?"Paused: something needs attention on your Mac. Open Escudero and check “Unlock your Mac”.":"Apagado en el Mac.");}
-else if(m.altaFaceID){t="Your Mac is waiting. Tap Enable and confirm with Face ID.";on=true;}else{t="Primero, en el Mac: abre Escudero desde Spotlight y toca «Enable…» en «Desbloquear el Mac». Después, Enable aquí.";}
+function fInfo(){var m=fMac(),t,b=true,on=false;if(!window.PublicKeyCredential){t="This iPhone is not supported. It needs iOS 14 or later with Face ID or Touch ID.";b=false;}else if(location.protocol!="https:"){t="This feature requires the encrypted connection.";b=false;}else if(!m){t="Disconnected from your Mac.";b=false;}
+else if(fMia()){b=false;t=m.desbloqueo=="listo"?"Enabled on this iPhone: when your Mac is locked, tap “Unlock Mac” at the bottom.":(m.desbloqueo=="revisar"?"Paused: something needs attention on your Mac. Open Escudero and check “Unlock your Mac”.":"Disabled on your Mac.");}
+else if(m.altaFaceID){t="Your Mac is waiting. Tap Enable and confirm with Face ID.";on=true;}else{t="First, on your Mac: open Escudero from Spotlight and click “Enable…” under “Unlock your Mac”. Then tap Enable here.";}
 $("finfo").textContent=t;var v=$("factivar");v.style.display=b?"flex":"none";v.className="db"+(on?" on":"");}
 $("fid").addEventListener("click",function(){if(F.modo=="high"){fEnable();}else if(F.modo){fDesbloquear();}},false);
 /* Ajustes (tocar la chispa) */
