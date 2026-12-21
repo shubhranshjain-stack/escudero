@@ -26,7 +26,7 @@ final class Ventanas {
     private let completa = "AXFullScreen" as CFString
 
     func ejecutar(_ accion: String, pid: pid_t, nombre: String) -> (ok: Bool, mensaje: String) {
-        guard AXIsProcessTrusted() else { return (false, "Falta el permiso de Accesibilidad en el Mac.") }
+        guard AXIsProcessTrusted() else { return (false, "Accessibility permission is missing on your Mac.") }
         if accion == "deshacer" { return deshacer() }
         guard pid > 0 else { return (false, "No hay ninguna app al frente en el Mac.") }
         let app = AXUIElementCreateApplication(pid)
