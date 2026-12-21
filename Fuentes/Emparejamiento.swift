@@ -86,11 +86,11 @@ final class Emparejamiento {
         let ahora = Date()
         if !abierto {
             bloqueo.unlock()
-            return .error("En el Mac, abre Escudero (desde Spotlight) y toca «Emparejar un iPhone…».")
+            return .error("On your Mac, open Escudero and choose “Pair an iPhone…”.")
         }
         if ahora < pausaHasta || ahora.timeIntervalSince(ultimoIntento) < 1 {
             bloqueo.unlock()
-            return .error("Espera unos segundos y vuelve a intentarlo.")
+            return .error("Wait a few seconds and try again.")
         }
         ultimoIntento = ahora
         if ahora.timeIntervalSince(codigoCreado) > Emparejamiento.vigencia { generar() }
