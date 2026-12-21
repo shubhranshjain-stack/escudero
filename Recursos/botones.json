@@ -26,7 +26,7 @@
         {"id": "inicio", "etiqueta": "Beginning", "icono": "start", "atajo": "return"},
         {"id": "ciclo", "etiqueta": "Cycle", "icono": "cycle", "atajo": "c"},
         {"id": "metronomo", "etiqueta": "Metronome", "icono": "metro", "atajo": "k"},
-        {"id": "mezclador", "etiqueta": "Mezclador", "icono": "mixer", "atajo": "x"},
+        {"id": "mezclador", "etiqueta": "Mixer", "icono": "mixer", "atajo": "x"},
         {"id": "deshacer", "etiqueta": "Undo", "icono": "undo", "atajo": "cmd+z"},
         {"id": "guardar", "etiqueta": "Save", "icono": "save", "atajo": "cmd+s"},
         {"id": "piano_roll", "etiqueta": "Piano roll", "icono": "grid", "atajo": "p"},
@@ -163,7 +163,7 @@
         {"id": "titulo", "etiqueta": "Title", "icono": "title", "atajo": "cmd+shift+t"},
         {"id": "encabezado", "etiqueta": "Heading", "icono": "heading", "atajo": "cmd+shift+h"},
         {"id": "vinetas", "etiqueta": "Bullets", "icono": "bullets", "atajo": "cmd+shift+7"},
-        {"id": "tabla", "etiqueta": "Tabla", "icono": "grid", "atajo": "cmd+opt+t"},
+        {"id": "tabla", "etiqueta": "Table", "icono": "grid", "atajo": "cmd+opt+t"},
         {"id": "buscar", "etiqueta": "Search All", "icono": "search", "atajo": "cmd+opt+f"},
         {"id": "subencabezado", "etiqueta": "Subheading", "icono": "heading2", "atajo": "cmd+shift+j"},
         {"id": "cuerpo", "etiqueta": "Body Text", "icono": "body", "atajo": "cmd+shift+b"},
@@ -182,10 +182,10 @@
         {"id": "buscar", "etiqueta": "Search", "icono": "search", "atajo": "cmd+f"},
         {"id": "deshacer", "etiqueta": "Undo", "icono": "undo", "atajo": "cmd+z"},
         {"id": "rehacer", "etiqueta": "Redo", "icono": "redo", "atajo": "cmd+shift+z"},
-        {"id": "lista_1", "etiqueta": "Lista 1", "icono": "bookmark", "atajo": "cmd+1"},
-        {"id": "lista_2", "etiqueta": "Lista 2", "icono": "bookmark", "atajo": "cmd+2"},
-        {"id": "lista_3", "etiqueta": "Lista 3", "icono": "bookmark", "atajo": "cmd+3"},
-        {"id": "lista_4", "etiqueta": "Lista 4", "icono": "bookmark", "atajo": "cmd+4"}
+        {"id": "lista_1", "etiqueta": "List 1", "icono": "bookmark", "atajo": "cmd+1"},
+        {"id": "lista_2", "etiqueta": "List 2", "icono": "bookmark", "atajo": "cmd+2"},
+        {"id": "lista_3", "etiqueta": "List 3", "icono": "bookmark", "atajo": "cmd+3"},
+        {"id": "lista_4", "etiqueta": "List 4", "icono": "bookmark", "atajo": "cmd+4"}
       ]
     },
     "net.whatsapp.WhatsApp": {
@@ -263,14 +263,14 @@
         {"id": "camara", "etiqueta": "Camera", "icono": "cam", "atajo": "cmd+shift+o"},
         {"id": "mano", "etiqueta": "Raise Hand", "icono": "hand", "atajo": "cmd+shift+k"},
         {"id": "compartir", "etiqueta": "Share", "icono": "share", "atajo": "cmd+shift+e"},
-        {"id": "contestar", "etiqueta": "Contestar", "icono": "answer", "atajo": "cmd+shift+a"},
-        {"id": "rechazar", "etiqueta": "Rechazar", "icono": "decline", "atajo": "cmd+shift+d"},
-        {"id": "salir", "etiqueta": "Salir de la llamada", "icono": "hangup", "atajo": "cmd+shift+h", "color": "#E24B4A"},
-        {"id": "admitir", "etiqueta": "Admitir", "icono": "personplus", "atajo": "cmd+shift+y"},
-        {"id": "contestar_video", "etiqueta": "Contestar con video", "icono": "cam", "atajo": "cmd+shift+v"},
+        {"id": "contestar", "etiqueta": "Answer", "icono": "answer", "atajo": "cmd+shift+a"},
+        {"id": "rechazar", "etiqueta": "Decline", "icono": "decline", "atajo": "cmd+shift+d"},
+        {"id": "salir", "etiqueta": "Leave Call", "icono": "hangup", "atajo": "cmd+shift+h", "color": "#E24B4A"},
+        {"id": "admitir", "etiqueta": "Admit", "icono": "personplus", "atajo": "cmd+shift+y"},
+        {"id": "contestar_video", "etiqueta": "Answer with Video", "icono": "cam", "atajo": "cmd+shift+v"},
         {"id": "buscar", "etiqueta": "Search", "icono": "search", "atajo": "cmd+e"},
         {"id": "nuevo_chat", "etiqueta": "New Chat", "icono": "msgplus", "atajo": "cmd+n"},
-        {"id": "atajos", "etiqueta": "Atajos de Teams", "icono": "cmd", "atajo": "cmd+."}
+        {"id": "atajos", "etiqueta": "Teams Shortcuts", "icono": "cmd", "atajo": "cmd+."}
       ]
     },
     "us.zoom.xos": {
@@ -278,33 +278,33 @@
       "botones": [
         {"id": "microfono", "etiqueta": "Microphone", "icono": "mic", "atajo": "cmd+shift+a"},
         {"id": "camara", "etiqueta": "Camera", "icono": "cam", "atajo": "cmd+shift+v"},
-        {"id": "compartir", "etiqueta": "Compartir pantalla", "icono": "share", "atajo": "cmd+shift+s"},
+        {"id": "compartir", "etiqueta": "Share Screen", "icono": "share", "atajo": "cmd+shift+s"},
         {"id": "mano", "etiqueta": "Raise Hand", "icono": "hand", "atajo": "opt+y"},
         {"id": "chat", "etiqueta": "Chat", "icono": "chat", "atajo": "cmd+shift+h"},
-        {"id": "participantes", "etiqueta": "Participantes", "icono": "people", "atajo": "cmd+u"},
-        {"id": "pausar", "etiqueta": "Pausar compartir", "icono": "pause", "atajo": "cmd+shift+t"},
-        {"id": "salir", "etiqueta": "Salir de la reunión", "icono": "hangup", "atajo": "cmd+w", "color": "#E24B4A"},
-        {"id": "vista", "etiqueta": "Cambiar vista", "icono": "grid", "atajo": "cmd+shift+w"},
+        {"id": "participantes", "etiqueta": "Participants", "icono": "people", "atajo": "cmd+u"},
+        {"id": "pausar", "etiqueta": "Pause Sharing", "icono": "pause", "atajo": "cmd+shift+t"},
+        {"id": "salir", "etiqueta": "Leave Meeting", "icono": "hangup", "atajo": "cmd+w", "color": "#E24B4A"},
+        {"id": "vista", "etiqueta": "Change View", "icono": "grid", "atajo": "cmd+shift+w"},
         {"id": "pantalla_completa", "etiqueta": "Full Screen", "icono": "full", "atajo": "cmd+shift+f"},
-        {"id": "invitar", "etiqueta": "Invitar", "icono": "personplus", "atajo": "cmd+i"},
-        {"id": "minima", "etiqueta": "Ventana mínima", "icono": "win", "atajo": "cmd+shift+m"}
+        {"id": "invitar", "etiqueta": "Invite", "icono": "personplus", "atajo": "cmd+i"},
+        {"id": "minima", "etiqueta": "Minimize Window", "icono": "win", "atajo": "cmd+shift+m"}
       ]
     },
     "com.microsoft.VSCode": {
       "nombre": "VS Code",
       "botones": [
-        {"id": "ir_archivo", "etiqueta": "Ir a archivo", "icono": "file", "atajo": "cmd+p"},
+        {"id": "ir_archivo", "etiqueta": "Go to File", "icono": "file", "atajo": "cmd+p"},
         {"id": "comandos", "etiqueta": "Commands", "icono": "cmd", "atajo": "cmd+shift+p"},
         {"id": "barra_lateral", "etiqueta": "Sidebar", "icono": "sidebar", "atajo": "cmd+b"},
-        {"id": "panel", "etiqueta": "Panel y terminal", "icono": "term", "atajo": "cmd+j"},
-        {"id": "buscar", "etiqueta": "Buscar en archivos", "icono": "search", "atajo": "cmd+shift+f"},
-        {"id": "formatear", "etiqueta": "Formatear", "icono": "format", "atajo": "shift+opt+f"},
-        {"id": "guardar_todo", "etiqueta": "Guardar todo", "icono": "save", "atajo": "cmd+opt+s"},
+        {"id": "panel", "etiqueta": "Panel & Terminal", "icono": "term", "atajo": "cmd+j"},
+        {"id": "buscar", "etiqueta": "Search Files", "icono": "search", "atajo": "cmd+shift+f"},
+        {"id": "formatear", "etiqueta": "Format", "icono": "format", "atajo": "shift+opt+f"},
+        {"id": "guardar_todo", "etiqueta": "Save All", "icono": "save", "atajo": "cmd+opt+s"},
         {"id": "git", "etiqueta": "Git", "icono": "branch", "atajo": "ctrl+shift+g"},
-        {"id": "explorador", "etiqueta": "Explorador", "icono": "folder", "atajo": "cmd+shift+e"},
-        {"id": "ir_linea", "etiqueta": "Ir a la línea", "icono": "gopage", "atajo": "ctrl+g"},
-        {"id": "subir_linea", "etiqueta": "Subir línea", "icono": "up", "atajo": "opt+up"},
-        {"id": "bajar_linea", "etiqueta": "Bajar línea", "icono": "arrowdown", "atajo": "opt+down"}
+        {"id": "explorador", "etiqueta": "Explorer", "icono": "folder", "atajo": "cmd+shift+e"},
+        {"id": "ir_linea", "etiqueta": "Go to Line", "icono": "gopage", "atajo": "ctrl+g"},
+        {"id": "subir_linea", "etiqueta": "Move Line Up", "icono": "up", "atajo": "opt+up"},
+        {"id": "bajar_linea", "etiqueta": "Move Line Down", "icono": "arrowdown", "atajo": "opt+down"}
       ]
     }
   },
@@ -319,10 +319,10 @@
       {"id": "buscar", "etiqueta": "Search", "icono": "search", "atajo": "cmd+f"},
       {"id": "nueva_pestana", "etiqueta": "New Tab", "icono": "tab", "atajo": "cmd+t"},
       {"id": "captura", "etiqueta": "Screenshot", "icono": "shot", "atajo": "ctrl+shift+cmd+4"},
-      {"id": "seleccionar_todo", "etiqueta": "Seleccionar todo", "icono": "selall", "atajo": "cmd+a"},
+      {"id": "seleccionar_todo", "etiqueta": "Select All", "icono": "selall", "atajo": "cmd+a"},
       {"id": "nueva_ventana", "etiqueta": "New Window", "icono": "win", "atajo": "cmd+n"},
       {"id": "pantalla_completa", "etiqueta": "Full Screen", "icono": "full", "atajo": "ctrl+cmd+f"},
-      {"id": "cerrar", "etiqueta": "Cerrar", "icono": "close", "atajo": "cmd+w"}
+      {"id": "cerrar", "etiqueta": "Close", "icono": "close", "atajo": "cmd+w"}
     ]
   }
 }
